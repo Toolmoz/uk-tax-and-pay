@@ -395,10 +395,10 @@ function holidays(nation, dates) {
   oneOf('nation', nation, NATIONS)
   const data = topics['bank-holidays'].at(-1), { from } = data.coverage, overdue = todayInLondon() > data.validUntil, until = overdue ? data.validUntil : data.coverage.until
   const list = nation === 'england' || nation === 'wales' ? 'england-and-wales' : nation
-  const outside = what => new NoFiguresError(`${what} is outside the bank holidays this copy covers, ${from} to ${until}.${overdue ? ' They were due to be checked again after that. Update to a newer copy: https://github.com/Toolmoz/uk-tax-and-pay' : ''}`)
+  const outside = (what, date) => new NoFiguresError(`${what} is outside the bank holidays this copy covers, ${from} to ${until}.${overdue && date > until ? ' They were due to be checked again after that. Update to a newer copy: https://github.com/Toolmoz/uk-tax-and-pay' : ''}`)
   for (const [name, date] of Object.entries(dates)) {
     realDate(name, date)
-    if (date < from || date > until) throw outside(`"${name}" (${date})`)
+    if (date < from || date > until) throw outside(`"${name}" (${date})`, date)
   }
   const days = data.nations[list].holidays
   return { from, until, outside, list: days, days: new Set(days.map(([date]) => date)), figures: describe('bank-holidays', data, ['nations.' + list]) }
@@ -431,7 +431,7 @@ export function addWorkingDays(input) {
   let date = from
   for (let left = Math.abs(count); left;) {
     date = addDays(date, Math.sign(count))
-    if (date < first || date > until) throw outside('The answer')
+    if (date < first || date > until) throw outside('The answer', date)
     if (isWorking(date, days)) left--
   }
   return { date, figures }

@@ -120,6 +120,7 @@ test('bank holidays due to be checked again answer only for dates up to that day
   assert.ok(before > 0)
   t.mock.timers.setTime(Date.parse(after + 'T12:00:00Z'))
   assert.throws(() => days(after), /due to be checked again/)
+  assert.throws(() => uk.bankHolidays({ nation: 'england', year: 2020 }), error => error instanceof uk.NoFiguresError && !/newer copy/.test(error.message))
   assert.ok(days(validUntil) > 0)
   assert.equal(uk.addWorkingDays({ from: '2026-12-24', days: 1, nation: 'england' }).date, '2026-12-29')
   throwsNoFigures(() => uk.addWorkingDays({ from: validUntil, days: 1, nation: 'england' }))
