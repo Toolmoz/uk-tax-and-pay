@@ -13,9 +13,9 @@ const COMMANDS = {
   'self-employed-national-insurance': [uk.selfEmployedNationalInsurance, '--profits 30000'],
   'minimum-wage': [uk.minimumWage, '--age 20'],
   'redundancy-pay': [uk.redundancyPay, '--age 42 --years 12 --weekly-pay 600 --nation wales'],
-  'maternity-pay': [uk.maternityPay, '--due-date 2027-06-14 --start-date 2027-05-31 --weekly-earnings 600'],
-  'bank-holidays': [uk.bankHolidays, '--nation northern-ireland --year 2027'],
-  'working-days': [uk.workingDays, '--from 2027-01-01 --to 2027-12-31 --nation england'],
+  'maternity-pay': [uk.maternityPay, '--due-date 2026-06-15 --start-date 2026-06-01 --weekly-earnings 600'],
+  'bank-holidays': [uk.bankHolidays, '--nation northern-ireland --year 2026'],
+  'working-days': [uk.workingDays, '--from 2026-01-01 --to 2026-12-31 --nation england'],
   'add-working-days': [uk.addWorkingDays, '--from 2026-12-24 --days 10 --nation scotland']
 }
 const LISTS = ['studentLoans', 'plans']

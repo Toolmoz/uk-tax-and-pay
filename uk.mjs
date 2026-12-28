@@ -19,10 +19,11 @@ const todayInLondon = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe
 const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && addDays(value, 0) === value
 
 // ---- Checking input ----
-// Unknown names are refused, so a misspelt option cannot quietly give the wrong answer.
+// Unknown names are refused, so a misspelt option cannot quietly give the wrong answer. An option set to undefined counts as left out.
 function read(input, defaults) {
   for (const key of Object.keys(input ?? {})) if (!(key in defaults)) throw new TypeError(`Unknown option "${key}". Use ${Object.keys(defaults).join(', ')}.`)
-  const values = { ...defaults, ...input }
+  const values = { ...defaults }
+  for (const [key, value] of Object.entries(input ?? {})) if (value !== undefined) values[key] = value
   for (const [key, value] of Object.entries(values)) if (value === REQUIRED) throw new TypeError(`"${key}" is required.`)
   return values
 }
@@ -171,10 +172,10 @@ function personalAllowance({ personalAllowance: { amount: full }, allowanceReduc
   return Math.max(0, Math.ceil(full - Math.max(0, income - threshold) * reductionPerPound - 1e-9))
 }
 // Loans in one pay period. With more than one plan, 9% is taken over the lowest threshold of the plans held.
-// Payroll rounds each deduction down to a pound. Self Assessment works on the year and does not.
+// Payroll rounds each deduction down to a pound. Self Assessment works on the year, and each loan is rounded to the penny.
 function loans({ plans, postgraduate }, chosen, pay, periods, label, selfAssessment = false) {
   const deduct = loan => {
-    if (selfAssessment) return Math.max(0, pay - loan.annualThreshold) * loan.rate
+    if (selfAssessment) return penny(Math.max(0, pay - loan.annualThreshold) * loan.rate)
     const threshold = Math.floor(loan.annualThreshold * 100 / periods + 1e-9) / 100
     return pay > threshold ? Math.floor((pay - threshold) * loan.rate + 1e-9) : 0
   }
@@ -388,22 +389,26 @@ export function maternityPay(input) {
 }
 
 // ---- Bank holidays and working days ----
+// The lists run years ahead, but a one-off holiday can be added to them. Once they are due to be checked again, this copy answers
+// only for dates up to that day.
 function holidays(nation, dates) {
   oneOf('nation', nation, NATIONS)
-  const data = topics['bank-holidays'].at(-1), { from, until } = data.coverage, list = nation === 'england' || nation === 'wales' ? 'england-and-wales' : nation
+  const data = topics['bank-holidays'].at(-1), { from } = data.coverage, overdue = todayInLondon() > data.validUntil, until = overdue ? data.validUntil : data.coverage.until
+  const list = nation === 'england' || nation === 'wales' ? 'england-and-wales' : nation
+  const outside = what => new NoFiguresError(`${what} is outside the bank holidays this copy covers, ${from} to ${until}.${overdue ? ' They were due to be checked again after that. Update to a newer copy: https://github.com/Toolmoz/uk-tax-and-pay' : ''}`)
   for (const [name, date] of Object.entries(dates)) {
     realDate(name, date)
-    if (date < from || date > until) throw new NoFiguresError(`Bank holidays are published for ${from} to ${until} only, and "${name}" is ${date}.`)
+    if (date < from || date > until) throw outside(`"${name}" (${date})`)
   }
   const days = data.nations[list].holidays
-  return { from, until, list: days, days: new Set(days.map(([date]) => date)), figures: describe('bank-holidays', data, ['nations.' + list]) }
+  return { from, until, outside, list: days, days: new Set(days.map(([date]) => date)), figures: describe('bank-holidays', data, ['nations.' + list]) }
 }
 const isWorking = (date, days) => weekday(date) % 6 !== 0 && !days.has(date)
 
 export function bankHolidays(input) {
   const { nation, year } = read(input, { nation: REQUIRED, year: Number(todayInLondon().slice(0, 4)) })
   whole('year', year, 1000, 9999)
-  const { list, figures } = holidays(nation, { year: year + '-01-01' })
+  const { list, figures } = holidays(nation, { year: year + '-12-31' })
   return { days: list.filter(([date]) => date.startsWith(year + '-')).map(([date, name, note]) => ({ date, name, substitute: note === 'substitute' })), figures }
 }
 
@@ -422,11 +427,11 @@ export function workingDays(input) {
 export function addWorkingDays(input) {
   const { from, days: count, nation } = read(input, { from: REQUIRED, days: REQUIRED, nation: REQUIRED })
   whole('days', count, -2500, 2500)
-  const { from: first, until, days, figures } = holidays(nation, { from })
+  const { from: first, until, outside, days, figures } = holidays(nation, { from })
   let date = from
   for (let left = Math.abs(count); left;) {
     date = addDays(date, Math.sign(count))
-    if (date < first || date > until) throw new NoFiguresError(`The answer is outside the published bank holidays, ${first} to ${until}.`)
+    if (date < first || date > until) throw outside('The answer')
     if (isWorking(date, days)) left--
   }
   return { date, figures }

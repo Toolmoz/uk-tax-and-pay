@@ -1,6 +1,6 @@
 {
   "name": "uk-tax-and-pay",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "UK tax, pay and bank holiday figures as dated JSON linked to official sources, with functions that use them.",
   "homepage": "https://github.com/Toolmoz/uk-tax-and-pay#readme",
   "bugs": "https://github.com/Toolmoz/uk-tax-and-pay/issues",

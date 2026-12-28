@@ -57,6 +57,8 @@ test('student loans, dividends and capital gains: GOV.UK and HMRC examples', () 
   assert.equal(loan(38400, ['plan1', 'plan2']).perPeriod, 86)
   assert.equal(loan(565 * 52, ['plan1'], { payPeriod: 'weekly' }).perPeriod, 4)
   assert.equal(loan(42000, ['plan1'], { payPeriod: 'annual' }).perYear, 1359)
+  const year = loan(49880.76, ['plan4', 'plan2', 'postgraduate'], { payPeriod: 'annual', date: '2025-26' })
+  assert.deepEqual([year.studentLoan, year.postgraduateLoan, year.perYear, year.perPeriod], [1926.97, 1732.85, 3659.82, 3659.82], 'each loan is rounded, then added')
   const dividends = uk.dividendTax({ dividends: 3000, otherIncome: 29570, date: '2026-27' })
   assert.deepEqual([dividends.dividendTax, dividends.otherIncomeTax], [268.75, 3400])
   assert.equal(uk.dividendTax({ dividends: 12570, date: '2026-27' }).total, 0)
@@ -89,14 +91,16 @@ test('minimum wage, redundancy and maternity pay match the GOV.UK tables and cal
   assert.equal(uk.maternityPay({ dueDate: '2027-04-12', startDate: '2027-03-15', weeklyEarnings: 128.99 }).total, 0)
 })
 
-test('maternity pay leaves out weeks with no published rate instead of guessing', () => {
+test('maternity pay leaves out weeks with no published rate instead of guessing', t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-28T12:00:00Z') })
   const leave = uk.maternityPay({ dueDate: '2027-11-01', startDate: '2027-10-04', weeklyEarnings: 600 })
   assert.equal(leave.weeksWithoutRate, 13)
   assert.equal(leave.weeks.at(-1).amount, null)
   assert.equal(leave.total, 7262.2)
 })
 
-test('bank holidays and working days', () => {
+test('bank holidays and working days', t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-28T12:00:00Z') })
   const year = nation => uk.workingDays({ from: '2027-01-01', to: '2027-12-31', nation }).days
   assert.deepEqual(['england', 'wales', 'scotland', 'northern-ireland'].map(year), [253, 253, 252, 251])
   assert.equal(uk.workingDays({ from: '2026-12-24', to: '2026-12-29', nation: 'england' }).days, 2)
@@ -106,6 +110,21 @@ test('bank holidays and working days', () => {
   assert.deepEqual(uk.bankHolidays({ nation: 'england', year: 2026 }).days.at(-1), { date: '2026-12-28', name: 'Boxing Day', substitute: true })
   throwsNoFigures(() => uk.workingDays({ from: '2029-12-01', to: '2030-01-10', nation: 'england' }))
   throwsNoFigures(() => uk.bankHolidays({ nation: 'england', year: 2031 }))
+})
+
+test('bank holidays due to be checked again answer only for dates up to that day', t => {
+  const { validUntil } = topics['bank-holidays'].at(-1), after = new Date(Date.parse(validUntil) + 86400000).toISOString().slice(0, 10)
+  const days = to => uk.workingDays({ from: '2026-12-24', to, nation: 'england' }).days
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(validUntil + 'T12:00:00Z') })
+  const before = days(after)
+  assert.ok(before > 0)
+  t.mock.timers.setTime(Date.parse(after + 'T12:00:00Z'))
+  assert.throws(() => days(after), /due to be checked again/)
+  assert.ok(days(validUntil) > 0)
+  assert.equal(uk.addWorkingDays({ from: '2026-12-24', days: 1, nation: 'england' }).date, '2026-12-29')
+  throwsNoFigures(() => uk.addWorkingDays({ from: validUntil, days: 1, nation: 'england' }))
+  throwsNoFigures(() => uk.bankHolidays({ nation: 'england', year: Number(after.slice(0, 4)) }))
+  assert.equal(uk.bankHolidays({ nation: 'england', year: 2025 }).days.length, 8)
 })
 
 test('a date with no checked figures is refused', () => {
@@ -140,11 +159,17 @@ test('misspelt, missing and impossible input is refused', () => {
   assert.throws(() => uk.stampDuty({ price: 300000, nation: 'england', nonresident: true }), /Unknown option "nonresident"/)
   assert.throws(() => uk.stampDuty({ price: 300000 }), /"nation" is required/)
   assert.throws(() => uk.stampDuty({ price: '300000', nation: 'england' }), /"price" must be a number/)
-  assert.throws(() => uk.stampDuty({ price: 300000, nation: 'wales', buyer: 'first-time' }), /no first-time buyer relief/)
+  assert.throws(() => uk.stampDuty({ price: 300000, nation: 'wales', buyer: 'first-time', date: '2026-12-28' }), /no first-time buyer relief/)
   assert.throws(() => uk.stampDuty({ price: 300000, nation: 'england', date: '2026-02-30' }), /real date/)
   for (const salary of [NaN, -1, Infinity, null]) assert.throws(() => uk.takeHomePay({ salary, nation: 'england' }), RangeError)
   assert.throws(() => uk.studentLoan({ income: 30000, plans: 'plan1' }), /must be a list/)
   assert.throws(() => uk.figuresFor('sdlt', '2026-27'), /changes by date/)
+})
+
+test('an option set to undefined counts as left out', () => {
+  const price = 300000, nation = 'england', date = '2026-12-28'
+  assert.equal(uk.stampDuty({ price, nation, date, buyer: undefined, contractDate: undefined }).total, uk.stampDuty({ price, nation, date }).total)
+  assert.throws(() => uk.stampDuty({ price, nation: undefined, date }), /"nation" is required/)
 })
 
 test('every answer names the official pages it used, and callers cannot change the figures', () => {

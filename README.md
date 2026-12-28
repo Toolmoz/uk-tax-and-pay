@@ -13,8 +13,10 @@ UK tax, pay and bank holiday figures as plain JSON. Every file says which dates 
 With Node 22 or newer, install a fixed version from GitHub:
 
 ```sh
-npm install github:Toolmoz/uk-tax-and-pay#v1.0.0
+npm install github:Toolmoz/uk-tax-and-pay#v1.0.1
 ```
+
+It is not on npm, so installing it by name alone will not work.
 
 ```js
 import { stampDuty, takeHomePay } from 'uk-tax-and-pay'
@@ -31,7 +33,7 @@ Or download the ZIP and use it from a terminal. `node cli.mjs` lists an example 
 
 ```sh
 node cli.mjs stamp-duty --price 300000 --nation wales --buyer additional
-node cli.mjs working-days --from 2027-01-01 --to 2027-12-31 --nation scotland
+node cli.mjs working-days --from 2026-01-01 --to 2026-12-31 --nation scotland
 ```
 
 ## Functions
@@ -51,7 +53,7 @@ node cli.mjs working-days --from 2027-01-01 --to 2027-12-31 --nation scotland
 | `workingDays`, `addWorkingDays`, `bankHolidays` | Working days in each nation, 2021 to 2029 |
 | `figuresFor` | The whole data file for a topic on a date |
 
-[uk.d.ts](uk.d.ts) lists every option and result. `nation` is always `england`, `scotland`, `wales` or `northern-ireland`. `date` is a day such as `2026-12-28`, or a tax year such as `2026-27` for anything that changes on 6 April. It is today in London if you leave it out. Amounts are pounds, rounded to the penny.
+[uk.d.ts](uk.d.ts) lists every option and result. `nation` is always `england`, `scotland`, `wales` or `northern-ireland`. `date` is a day such as `2026-12-28`, and today in London if you leave it out. `takeHomePay`, `studentLoan`, `dividendTax`, `capitalGainsTax`, `childBenefitCharge` and `selfEmployedNationalInsurance` also take a tax year such as `2026-27`. Amounts are pounds, rounded to the penny.
 
 ## Use the figures from any language
 
@@ -74,7 +76,7 @@ def sdlt(price):
 print(sdlt(295_000))  # 4750
 ```
 
-A web page can fetch the same file from `https://cdn.jsdelivr.net/gh/Toolmoz/uk-tax-and-pay@v1.0.0/data/sdlt/2025-04-01.json`.
+A web page can fetch the same file from `https://cdn.jsdelivr.net/gh/Toolmoz/uk-tax-and-pay@v1.0.1/data/sdlt/2025-04-01.json`.
 
 Payments on account, the pension annual allowance, VAT registration limits, sick pay and paternity pay have data files but no function.
 
@@ -84,7 +86,8 @@ Old rates are an easy way to get a wrong answer without noticing, so nothing her
 
 - A date outside the files throws `NoFiguresError`.
 - Figures for next year may still be proposals. Answers that use one name it in `figures.notFinal`. From the day they are due to start, a copy that never confirmed them throws the same error.
-- Stamp duty, VAT and bank holidays have no end date in law. Their `validUntil` is the day they are due to be checked again.
+- Stamp duty, VAT and bank holidays have no end date in law. Their `validUntil` is the day they are due to be checked again. The bank holiday lists run to 2029, but after that day the working day functions answer only for dates up to it.
+- `figuresFor` and the JSON files do not refuse anything that is proposed. Read the file's `provisional` list, which names each figure that was not final.
 
 Run `node cli.mjs check` in your own CI. It exits with 1 when any topic no longer covers today, and you can then move to a newer version.
 
