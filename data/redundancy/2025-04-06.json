@@ -1,0 +1,41 @@
+{
+  "country": "uk",
+  "family": "uk-redundancy",
+  "jurisdiction": "United Kingdom",
+  "subject": "statutory redundancy pay limits",
+  "authority": "GOV.UK, legislation.gov.uk and Department for the Economy (Northern Ireland)",
+  "version": "2025-04-06",
+  "label": "from 6 April 2025",
+  "validFrom": "2025-04-06",
+  "validUntil": "2026-04-05",
+  "validUntilBasis": "next-version",
+  "reviewedOn": "2026-12-24",
+  "sources": [
+    { "id": "govuk-redundancy", "label": "GOV.UK: Redundancy, your rights", "url": "https://www.gov.uk/redundancy-your-rights", "retrievedOn": "2026-12-24", "supports": "Half, one or one and a half weeks’ pay for each full year by age, two years’ service, the 20-year cap, statutory notice, and the weekly and total limits." },
+    { "id": "govuk-redundancy-calculator", "label": "GOV.UK: Calculate your statutory redundancy pay", "url": "https://www.gov.uk/calculate-your-redundancy-pay", "retrievedOn": "2026-12-24", "supports": "Weekly limits for Great Britain and Northern Ireland by the date of redundancy, and worked results used as test cases." },
+    { "id": "era-1996-s162", "label": "Employment Rights Act 1996, section 162", "url": "https://www.legislation.gov.uk/ukpga/1996/18/section/162", "retrievedOn": "2026-12-24", "supports": "How the amount is worked out: age in each complete year of employment, counted back from the relevant date, up to 20 years." },
+    { "id": "era-1996-s86", "label": "Employment Rights Act 1996, section 86", "url": "https://www.legislation.gov.uk/ukpga/1996/18/section/86", "retrievedOn": "2026-12-24", "supports": "Minimum notice: one week from one month of service, then one week for each year from two years, up to 12 weeks." },
+    { "id": "uksi-2025-348", "label": "Employment Rights (Increase of Limits) Order 2025", "url": "https://www.legislation.gov.uk/uksi/2025/348/made", "retrievedOn": "2026-12-24", "supports": "The £719 limit on a week’s pay in Great Britain where the relevant date is on or after 6 April 2025." },
+    { "id": "economy-ni-limits-2026", "label": "Department for the Economy: increase of limits on redundancy payments", "url": "https://www.economy-ni.gov.uk/news/minister-announces-increase-limits-unfair-dismissal-and-redundancy-payments", "retrievedOn": "2026-12-24", "supports": "The Northern Ireland limit on a week’s pay rises from £749 to £783." }
+  ],
+  "weeklyPayLimit": {
+    "great-britain": 719,
+    "northern-ireland": 749,
+    "sourceIds": ["govuk-redundancy-calculator", "uksi-2025-348", "economy-ni-limits-2026"]
+  },
+  "rules": {
+    "minimumYears": 2,
+    "maximumYears": 20,
+    "weeksUnder22": 0.5,
+    "weeks22to40": 1,
+    "weeks41andOver": 1.5,
+    "taxFreeLimit": 30000,
+    "sourceIds": ["govuk-redundancy", "era-1996-s162"]
+  },
+  "notice": {
+    "firstWeekAfterMonths": 1,
+    "weekPerYearFrom": 2,
+    "maximumWeeks": 12,
+    "sourceIds": ["govuk-redundancy", "era-1996-s86"]
+  }
+}

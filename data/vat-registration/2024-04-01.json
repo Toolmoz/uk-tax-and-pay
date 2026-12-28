@@ -1,0 +1,28 @@
+{
+  "country": "uk",
+  "family": "uk-vat",
+  "jurisdiction": "United Kingdom",
+  "subject": "VAT registration and cancellation limits",
+  "authority": "GOV.UK and HMRC",
+  "version": "2024-04-01",
+  "label": "from 1 April 2024",
+  "validFrom": "2024-04-01",
+  "validUntil": "2027-03-31",
+  "validUntilBasis": "review",
+  "reviewedOn": "2026-10-17",
+  "sources": [
+    { "id": "govuk-register-for-vat", "label": "GOV.UK: Register for VAT", "url": "https://www.gov.uk/register-for-vat", "retrievedOn": "2026-10-17", "supports": "The £90,000 registration threshold on taxable turnover for the last 12 months, the 30-day forward look, the 30 days after the end of the month to register, the effective date of registration (first day of the second month after going over), the £88,000 level below which you can ask to cancel, and the two worked examples (15 July and 1 May)." },
+    { "id": "hmrc-vat-notice-700-1", "label": "HMRC: Who should register for VAT (VAT Notice 700/1)", "url": "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat", "retrievedOn": "2026-10-17", "supports": "The test at the end of any month on taxable supplies in the previous 12 months or less, the 30-day forward look, the registration date table and the worked examples that give the date to apply by (31 August and 20 January)." },
+    { "id": "hmrc-vat-notice-700-1-supplement", "label": "HMRC: VAT Notice 700/1 supplement (registration thresholds)", "url": "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-supplement--2", "retrievedOn": "2026-10-17", "supports": "The current registration threshold for taxable supplies (£90,000) and the table of previous thresholds by period (1 April 2024 to 31 March 2026 at £90,000)." },
+    { "id": "hmrc-vat-notice-700-11", "label": "HMRC: Cancelling your VAT registration (VAT Notice 700/11)", "url": "https://www.gov.uk/government/publications/vat-notice-70011-cancelling-your-registration/vat-notice-70011-cancelling-your-registration", "retrievedOn": "2026-10-17", "supports": "Voluntary cancellation on turnover grounds: you must satisfy HMRC that taxable turnover in the next 12 months will not exceed the cancellation limit, worked out without VAT." },
+    { "id": "hmrc-vat-notice-700-11-supplement", "label": "HMRC: VAT Notice 700/11 supplement (cancellation limits)", "url": "https://www.gov.uk/government/publications/vat-notice-70011-cancelling-your-registration/vat-notice-70011-supplement", "retrievedOn": "2026-10-17", "supports": "The current cancellation limit (£88,000), the table of previous limits by period (1 April 2024 to 31 March 2025 at £88,000) and the rule that you cannot cancel retrospectively." }
+  ],
+  "registration": { "threshold": 90000, "sourceIds": ["govuk-register-for-vat", "hmrc-vat-notice-700-1-supplement"] },
+  "cancellation": { "limit": 88000, "sourceIds": ["govuk-register-for-vat", "hmrc-vat-notice-700-11", "hmrc-vat-notice-700-11-supplement"] },
+  "rules": {
+    "registerWithinDaysOfMonthEnd": 30,
+    "forwardLookDays": 30,
+    "effectiveMonthsAfterBreach": 2,
+    "sourceIds": ["govuk-register-for-vat", "hmrc-vat-notice-700-1"]
+  }
+}

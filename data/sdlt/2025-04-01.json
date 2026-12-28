@@ -1,0 +1,54 @@
+{
+  "country": "uk",
+  "family": "uk-sdlt",
+  "jurisdiction": "England and Northern Ireland",
+  "subject": "Stamp Duty Land Tax (SDLT) rates",
+  "authority": "GOV.UK and HMRC",
+  "version": "2025-04-01",
+  "label": "from 1 April 2025",
+  "validFrom": "2025-04-01",
+  "validUntil": "2027-03-31",
+  "validUntilBasis": "review",
+  "reviewedOn": "2026-10-17",
+  "sources": [
+    { "id": "govuk-sdlt-guide", "label": "GOV.UK: Stamp Duty Land Tax", "url": "https://www.gov.uk/stamp-duty-land-tax", "retrievedOn": "2026-10-17", "supports": "Residential rates (zero to £125,000, 2% to £250,000, 5% to £925,000, 10% to £1.5 million, 12% above), first-time buyer relief (nothing to £300,000, 5% to £500,000, none above £500,000), non-residential and mixed-use rates (zero to £150,000, 2% to £250,000, 5% above), and the published examples of £295,000, £500,000 (first-time buyer) and £275,000 (non-residential)." },
+    { "id": "hmrc-sdlt-higher-rates", "label": "HMRC: Higher rates of Stamp Duty Land Tax", "url": "https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property", "retrievedOn": "2026-10-17", "supports": "The higher rates for additional dwellings from 1 April 2025 (5% added to every residential band), the £40,000 minimum, and the worked example of £300,000 on 1 April 2025 (£20,000)." },
+    { "id": "hmrc-sdlt-non-uk-residents", "label": "HMRC: Rates of Stamp Duty Land Tax for non-UK residents", "url": "https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents", "retrievedOn": "2026-10-17", "supports": "The 2% surcharge on every residential band, including zero rates and first-time buyer rates, the £40,000 minimum, and the worked example of £700,000 on 1 April 2025 (£39,000)." },
+    { "id": "hmrc-sdlt-rates-2024-10-31", "label": "HMRC: Stamp Duty Land Tax rates, 31 October 2024 to 31 March 2025", "url": "https://www.gov.uk/government/publications/rates-and-allowances-stamp-duty-land-tax/stamp-duty-land-tax-rates-31-october-2024-to-31-march-2025", "retrievedOn": "2026-10-17", "supports": "The transitional rule: where contracts were exchanged before 31 October 2024 but complete on or after that date the additional rate of 3% applies instead of 5%." },
+    { "id": "hmrc-sdltm00050", "label": "HMRC Stamp Duty Land Tax Manual SDLTM00050: rates of tax", "url": "https://www.gov.uk/hmrc-internal-manuals/stamp-duty-land-tax-manual/sdltm00050", "retrievedOn": "2026-10-17", "supports": "SDLT is charged on the portion of the price in each band and the amount calculated is rounded down to the nearest pound." }
+  ],
+  "residential": {
+    "standard": {
+      "bands": [
+        { "upTo": 125000, "rate": 0 },
+        { "upTo": 250000, "rate": 0.02 },
+        { "upTo": 925000, "rate": 0.05 },
+        { "upTo": 1500000, "rate": 0.1 },
+        { "upTo": null, "rate": 0.12 }
+      ],
+      "sourceIds": ["govuk-sdlt-guide"]
+    },
+    "firstTimeBuyer": {
+      "maxPrice": 500000,
+      "bands": [
+        { "upTo": 300000, "rate": 0 },
+        { "upTo": 500000, "rate": 0.05 }
+      ],
+      "sourceIds": ["govuk-sdlt-guide"]
+    },
+    "additionalDwelling": { "surcharge": 0.05, "minPrice": 40000, "sourceIds": ["hmrc-sdlt-higher-rates", "govuk-sdlt-guide"] },
+    "nonResident": { "surcharge": 0.02, "minPrice": 40000, "sourceIds": ["hmrc-sdlt-non-uk-residents", "govuk-sdlt-guide"] }
+  },
+  "nonResidential": {
+    "bands": [
+      { "upTo": 150000, "rate": 0 },
+      { "upTo": 250000, "rate": 0.02 },
+      { "upTo": null, "rate": 0.05 }
+    ],
+    "sourceIds": ["govuk-sdlt-guide"]
+  },
+  "rounding": { "rule": "down-to-pound", "sourceIds": ["hmrc-sdltm00050"] },
+  "transitional": [
+    { "id": "contract-before-2024-10-31", "component": "additionalDwelling", "contractOnOrBefore": "2024-10-30", "override": { "surcharge": 0.03 }, "note": "Contracts exchanged before 31 October 2024 and completed on or after it pay the 3% additional rate, not 5%.", "sourceIds": ["hmrc-sdlt-rates-2024-10-31"] }
+  ]
+}

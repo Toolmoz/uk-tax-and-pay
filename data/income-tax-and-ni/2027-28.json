@@ -1,0 +1,88 @@
+{
+  "country": "uk",
+  "jurisdiction": "United Kingdom",
+  "authority": "GOV.UK, HMRC, Scottish Government and Welsh Government",
+  "taxYear": "2027-28",
+  "label": "2027/28",
+  "validFrom": "2027-04-06",
+  "validUntil": "2028-04-05",
+  "reviewedOn": "2026-12-24",
+  "provisional": [
+    { "path": "incomeTax.regions.scotland", "status": "proposed", "what": "the Scottish Income Tax bands", "note": "They were proposed in the Scottish Budget on 3 December 2026 and need the Scottish Parliament’s approval.", "expected": "February 2027", "sourceIds": ["govscot-income-tax-2027-28"] },
+    { "path": "incomeTax.regions.england-wales-ni", "status": "proposed", "valuesFinal": true, "what": "the Welsh rates of Income Tax", "note": "The Welsh Government proposes no change, so Welsh taxpayers would pay the same as in England. The Senedd has still to vote on it.", "expected": "early 2027", "sourceIds": ["govwales-draft-budget-2027-28"] },
+    { "path": "studentLoan.plans.plan4", "status": "unpublished", "what": "the Plan 4 (Scotland) student loan threshold", "note": "Toolmoz found no published 2027/28 figure on 24 December 2026, so Plan 4 cannot be chosen for that year.", "expected": "early 2027", "sourceIds": ["slc-thresholds-2027-28-plan1", "slc-thresholds-2027-28-plans-2-5"] }
+  ],
+  "sources": [
+    { "id": "hmt-budget-2026-annex-a", "label": "HM Treasury and HMRC: Budget 2026, Annex A, rates and allowances", "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances", "retrievedOn": "2026-12-24", "supports": "Personal Allowance, Income Tax rates and bands, and weekly National Insurance thresholds and rates for 2027 to 2028 beside 2026 to 2027." },
+    { "id": "govscot-income-tax-2027-28", "label": "Scottish Government: Scottish Income Tax rates and bands 2027 to 2028", "url": "https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2027-to-2028/", "retrievedOn": "2026-12-24", "supports": "Proposed Scottish rates and bands for 2027 to 2028, published as income with a standard £12,570 Personal Allowance. They need the Scottish Parliament’s Scottish Rate Resolution." },
+    { "id": "govwales-draft-budget-2027-28", "label": "Welsh Government: Draft Budget 2027 to 2028, devolved Welsh taxes", "url": "https://www.gov.wales/written-statement-draft-budget-2027-28-devolved-welsh-taxes", "retrievedOn": "2026-12-24", "supports": "The proposal to keep each Welsh rate of Income Tax at 10p in 2027 to 2028, which keeps Welsh taxpayers on the same rates as England and Northern Ireland. It needs the Senedd’s approval." },
+    { "id": "uksi-2001-1004-reg11", "label": "Social Security (Contributions) Regulations 2001, regulation 11", "url": "https://www.legislation.gov.uk/uksi/2001/1004/regulation/11", "retrievedOn": "2026-12-24", "supports": "Monthly and yearly equivalents of the £242 Primary Threshold (£1,048 and £12,570) and £967 Upper Earnings Limit (£4,189 and £50,270)." },
+    { "id": "slc-thresholds-2027-28-plan1", "label": "GOV.UK: Student loans interest rates and repayment threshold announcement", "url": "https://www.gov.uk/government/news/student-loans-interest-rates-and-repayment-threshold-announcement--7", "retrievedOn": "2026-12-24", "supports": "The Plan 1 repayment threshold of £28,005 from 6 April 2027 to 5 April 2028." },
+    { "id": "slc-thresholds-2027-28-plans-2-5", "label": "GOV.UK: Student loans repayment threshold announcement", "url": "https://www.gov.uk/government/news/student-loans-repayment-threshold-announcement", "retrievedOn": "2026-12-24", "supports": "Repayment thresholds from 6 April 2027 to 5 April 2028: Plan 2 £29,385, Plan 5 £26,025 and Postgraduate (Plan 3) £21,000." },
+    { "id": "dwp-ae-thresholds-2027-28", "label": "DWP: Review of the automatic enrolment earnings trigger and qualifying earnings band for 2027 to 2028", "url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-2027-to-2028", "retrievedOn": "2026-12-24", "supports": "Qualifying earnings band of £6,240 to £50,270 for 2027 to 2028, unchanged." },
+    { "id": "hmrc-cwg2-2026-27", "label": "HMRC: Employer further guide to PAYE and National Insurance contributions (CWG2), 2026 to 2027", "url": "https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2026-to-2027-employer-further-guide-to-paye-and-national-insurance-contributions", "retrievedOn": "2026-10-17", "supports": "National Insurance is worked out per earnings period and rounded to the nearest penny; under a net pay arrangement the pension contribution is deducted for PAYE but not for National Insurance." },
+    { "id": "hmrc-student-loan-payroll-spec", "label": "HMRC: Collection of student loans from 6 April 2026 (payroll technical specification)", "url": "https://www.gov.uk/government/publications/payroll-technical-specifications-student-loans/collection-of-student-loans-from-6-april-2026", "retrievedOn": "2026-10-17", "supports": "Annual thresholds and recovery rates by tax year, periodic thresholds rounded down to the penny, deductions rounded down to the pound, and a Postgraduate Loan used alongside one plan." },
+    { "id": "govuk-workplace-pensions", "label": "GOV.UK: Workplace pensions, what you, your employer and the government pay", "url": "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay", "retrievedOn": "2026-10-17", "supports": "Automatic enrolment minimum contributions (employer 3%, you 5%, total 8%) on earnings between £6,240 and £50,270." },
+    { "id": "govuk-pension-tax-relief", "label": "GOV.UK: Tax on your private pension contributions, tax relief", "url": "https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief", "retrievedOn": "2026-10-17", "supports": "A net pay arrangement takes workplace pension contributions out of pay before Income Tax is deducted." },
+    { "id": "hmrc-nim02365", "label": "HMRC National Insurance Manual NIM02365: superannuation contributions", "url": "https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim02365", "retrievedOn": "2026-10-17", "supports": "National Insurance contributions are assessed on gross earnings before pension contributions are deducted." },
+    { "id": "govuk-salary-sacrifice", "label": "GOV.UK: Salary sacrifice for employers", "url": "https://www.gov.uk/guidance/salary-sacrifice-and-the-effects-on-paye", "retrievedOn": "2026-10-17", "supports": "An employer pension contribution given up from salary through salary sacrifice carries no employee tax or National Insurance charge." },
+    { "id": "govuk-adjusted-net-income", "label": "GOV.UK: Personal Allowances, adjusted net income", "url": "https://www.gov.uk/guidance/adjusted-net-income", "retrievedOn": "2026-10-17", "supports": "The income-related reduction of the Personal Allowance uses adjusted net income, which excludes pension contributions paid gross." }
+  ],
+  "incomeTax": {
+    "personalAllowance": {
+      "amount": 12570,
+      "sourceIds": ["hmt-budget-2026-annex-a"]
+    },
+    "allowanceReduction": {
+      "threshold": 100000,
+      "reductionPerPound": 0.5,
+      "sourceIds": ["hmt-budget-2026-annex-a", "govuk-adjusted-net-income"]
+    },
+    "regions": {
+      "england-wales-ni": {
+        "name": "England, Wales and Northern Ireland",
+        "sourceIds": ["hmt-budget-2026-annex-a", "govwales-draft-budget-2027-28"],
+        "bands": [
+          { "name": "Basic rate", "rate": 0.2, "upTo": 37700 },
+          { "name": "Higher rate", "rate": 0.4, "upTo": 125140 },
+          { "name": "Additional rate", "rate": 0.45, "upTo": null }
+        ]
+      },
+      "scotland": {
+        "name": "Scotland",
+        "sourceIds": ["govscot-income-tax-2027-28"],
+        "bands": [
+          { "name": "Starter rate", "rate": 0.19, "upTo": 4106 },
+          { "name": "Basic rate", "rate": 0.2, "upTo": 17547 },
+          { "name": "Intermediate rate", "rate": 0.21, "upTo": 31092 },
+          { "name": "Higher rate", "rate": 0.42, "upTo": 62430 },
+          { "name": "Advanced rate", "rate": 0.45, "upTo": 125140 },
+          { "name": "Top rate", "rate": 0.48, "upTo": null }
+        ]
+      }
+    }
+  },
+  "nationalInsurance": {
+    "category": "A",
+    "sourceIds": ["hmt-budget-2026-annex-a", "uksi-2001-1004-reg11", "hmrc-cwg2-2026-27"],
+    "rates": { "main": 0.08, "upper": 0.02 },
+    "thresholds": {
+      "annual": { "primary": 12570, "upperEarnings": 50270 },
+      "monthly": { "primary": 1048, "upperEarnings": 4189 },
+      "weekly": { "primary": 242, "upperEarnings": 967 }
+    }
+  },
+  "studentLoan": {
+    "sourceIds": ["slc-thresholds-2027-28-plan1", "slc-thresholds-2027-28-plans-2-5", "hmrc-student-loan-payroll-spec"],
+    "plans": {
+      "plan1": { "name": "Plan 1", "annualThreshold": 28005, "rate": 0.09 },
+      "plan2": { "name": "Plan 2", "annualThreshold": 29385, "rate": 0.09 },
+      "plan5": { "name": "Plan 5", "annualThreshold": 26025, "rate": 0.09 }
+    },
+    "postgraduate": { "name": "Postgraduate Loan", "annualThreshold": 21000, "rate": 0.06 }
+  },
+  "pension": {
+    "sourceIds": ["dwp-ae-thresholds-2027-28", "govuk-workplace-pensions", "govuk-pension-tax-relief", "hmrc-nim02365", "govuk-salary-sacrifice", "hmrc-cwg2-2026-27"],
+    "automaticEnrolment": { "qualifyingEarningsLower": 6240, "qualifyingEarningsUpper": 50270, "minimumEmployeePercent": 5 }
+  }
+}

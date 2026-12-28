@@ -1,0 +1,23 @@
+{
+  "country": "uk",
+  "family": "uk-self-employed-ni",
+  "jurisdiction": "United Kingdom",
+  "subject": "self-employed National Insurance (Class 2 and Class 4) thresholds and rates",
+  "authority": "GOV.UK and HMRC",
+  "taxYear": "2027-28",
+  "label": "2027/28",
+  "validFrom": "2027-04-06",
+  "validUntil": "2028-04-05",
+  "reviewedOn": "2026-12-25",
+  "provisional": [
+    { "path": "class2", "status": "proposed", "what": "the £7,355 Small Profits Threshold and the £3.80 weekly Class 2 rate", "note": "The Budget announced them; regulations have still to set them.", "expected": "early 2027", "sourceIds": ["hmt-budget-2026-ootlar"] }
+  ],
+  "sources": [
+    { "id": "hmt-budget-2026-annex-a", "label": "HM Treasury and HMRC: Budget 2026, Annex A, rates and allowances", "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances", "retrievedOn": "2026-12-25", "supports": "For 2027 to 2028 beside 2026 to 2027: Class 2 Small Profits Threshold (£7,355) and voluntary weekly rate (£3.80), and Class 4 Lower Profits Limit (£12,570), Upper Profits Limit (£50,270) and rates (6% and 2%)." },
+    { "id": "hmt-budget-2026-ootlar", "label": "HM Treasury and HMRC: Budget 2026, overview of tax legislation and rates", "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar", "retrievedOn": "2026-12-25", "supports": "Section 2.1: the Small Profits Threshold rises to £7,355 and the Class 2 rate to £3.80 a week, by regulations in early 2027; the other limits stay at 2026 to 2027 levels." },
+    { "id": "sscba-1992-s15", "label": "legislation.gov.uk: Social Security Contributions and Benefits Act 1992, section 15 (Class 4 contributions)", "url": "https://www.legislation.gov.uk/ukpga/1992/4/section/15", "retrievedOn": "2026-12-25", "supports": "Class 4 in law with no end date: 6% of profits between £12,570 and £50,270 and 2% above." },
+    { "id": "govuk-self-employed-ni", "label": "GOV.UK: Self-employed National Insurance rates", "url": "https://www.gov.uk/self-employed-national-insurance-rates", "retrievedOn": "2026-12-25", "supports": "How it works: Class 2 is treated as paid when profits reach the threshold and is voluntary below it, and profits are self-employed income less expenses. The page still shows the 2026 to 2027 figures." }
+  ],
+  "class2": { "smallProfitsThreshold": 7355, "weeklyRate": 3.8, "sourceIds": ["hmt-budget-2026-annex-a", "hmt-budget-2026-ootlar", "govuk-self-employed-ni"] },
+  "class4": { "lowerProfitsLimit": 12570, "upperProfitsLimit": 50270, "mainRate": 0.06, "upperRate": 0.02, "sourceIds": ["hmt-budget-2026-annex-a", "sscba-1992-s15"] }
+}

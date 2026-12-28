@@ -1,0 +1,28 @@
+{
+  "country": "uk",
+  "family": "uk-cgt",
+  "jurisdiction": "United Kingdom",
+  "subject": "Capital Gains Tax rates and annual exempt amount",
+  "authority": "GOV.UK and HMRC",
+  "taxYear": "2026-27",
+  "label": "2026/27",
+  "validFrom": "2026-04-06",
+  "validUntil": "2027-04-05",
+  "reviewedOn": "2026-10-18",
+  "sources": [
+    { "id": "govuk-cgt-rates", "label": "GOV.UK: Capital Gains Tax rates", "url": "https://www.gov.uk/capital-gains-tax/rates", "retrievedOn": "2026-10-18", "supports": "The 18% and 24% rates for gains from 6 April 2026, how the rate depends on taxable income plus taxable gains against the basic rate band (£37,700), the £3,000 tax-free allowance used against gains charged at the highest rates, and the two worked examples (£12,600 of gains and £52,600 of gains on £20,000 of taxable income)." },
+    { "id": "govuk-cgt-allowances", "label": "GOV.UK: Capital Gains Tax allowances", "url": "https://www.gov.uk/capital-gains-tax/allowances", "retrievedOn": "2026-10-18", "supports": "The annual exempt amount (tax-free allowance) of £3,000, or £1,500 for trusts." },
+    { "id": "hmrc-cgt-rates-allowances", "label": "HMRC: Capital Gains Tax rates and allowances", "url": "https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances", "retrievedOn": "2026-10-18", "supports": "Annual exempt amount by tax year (£3,000 for 2026 to 2027), and the rates from 6 April 2026: 18% and 24% for individuals and 18% for gains qualifying for Business Asset Disposal Relief." },
+    { "id": "govuk-badr", "label": "GOV.UK: Business Asset Disposal Relief", "url": "https://www.gov.uk/business-asset-disposal-relief", "retrievedOn": "2026-10-18", "supports": "18% on qualifying gains from 6 April 2026, the order in which a basic rate taxpayer uses the basic rate band (relief gains first, then other gains), the tax-free allowance used against the gains charged at the highest rates, and the £1 million lifetime limit." },
+    { "id": "hmrc-income-tax-rates-allowances", "label": "HMRC: Income Tax rates and allowances for current and previous tax years", "url": "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past", "retrievedOn": "2026-10-18", "supports": "The basic rate band for England, Wales and Northern Ireland (taxable income up to £37,700 for 2026 to 2027) that the Capital Gains Tax rate is compared with." }
+  ],
+  "annualExemptAmount": { "individual": 3000, "sourceIds": ["govuk-cgt-allowances", "hmrc-cgt-rates-allowances", "govuk-cgt-rates"] },
+  "rates": { "basic": 0.18, "higher": 0.24, "sourceIds": ["govuk-cgt-rates", "hmrc-cgt-rates-allowances"] },
+  "businessAssetDisposalRelief": { "rate": 0.18, "lifetimeLimit": 1000000, "sourceIds": ["govuk-badr", "hmrc-cgt-rates-allowances"] },
+  "basicRateBand": { "amount": 37700, "sourceIds": ["govuk-cgt-rates", "hmrc-income-tax-rates-allowances"] },
+  "rules": {
+    "allowanceAgainstHighestRateFirst": true,
+    "reliefGainsUseBasicRateBandFirst": true,
+    "sourceIds": ["govuk-cgt-rates", "govuk-badr"]
+  }
+}

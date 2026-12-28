@@ -1,0 +1,28 @@
+{
+  "country": "uk",
+  "family": "uk-pension-allowance",
+  "jurisdiction": "United Kingdom",
+  "subject": "pension annual allowance and tapered annual allowance limits",
+  "authority": "GOV.UK and HMRC",
+  "taxYear": "2026-27",
+  "label": "2026/27",
+  "validFrom": "2026-04-06",
+  "validUntil": "2027-04-05",
+  "reviewedOn": "2026-10-18",
+  "sources": [
+    { "id": "govuk-pension-annual-allowance", "label": "GOV.UK: Tax on your private pension contributions, annual allowance", "url": "https://www.gov.uk/tax-on-your-private-pension/annual-allowance", "retrievedOn": "2026-10-18", "supports": "The £60,000 annual allowance this tax year, what counts towards it (everything paid into a defined contribution scheme by you or anyone else including your employer, and the increase in a defined benefit scheme), and that it is reduced when threshold income is over £200,000 and adjusted income is over £260,000." },
+    { "id": "hmrc-pension-schemes-rates", "label": "HMRC: Pension schemes rates", "url": "https://www.gov.uk/government/publications/rates-and-allowances-pension-schemes/pension-schemes-rates", "retrievedOn": "2026-10-18", "supports": "Annual allowance by tax year (£60,000 for 2026 to 2027), threshold income limit (£200,000), adjusted income limit (£260,000) and the minimum tapered annual allowance (£10,000)." },
+    { "id": "govuk-tapered-annual-allowance", "label": "GOV.UK: Work out your reduced (tapered) annual allowance", "url": "https://www.gov.uk/guidance/pension-schemes-work-out-your-tapered-annual-allowance", "retrievedOn": "2026-10-18", "supports": "The allowance reduces by £1 for every £2 of adjusted income over £260,000 down to a minimum of £10,000, is not reduced when threshold income is £200,000 or less, and the steps to work out net income, threshold income and adjusted income." },
+    { "id": "hmrc-ptm057100", "label": "HMRC Pensions Tax Manual PTM057100: tapered annual allowance", "url": "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm057100", "retrievedOn": "2026-10-18", "supports": "From 2023 to 2024 the tapered allowance applies if threshold income is more than £200,000 and adjusted income is more than £260,000; a reduction that is not a whole number of pounds is rounded down; the minimum is £10,000; and the definitions of threshold income and adjusted income, step by step." },
+    { "id": "hmrc-ptm057200", "label": "HMRC Pensions Tax Manual PTM057200: examples of calculating the tapered annual allowance", "url": "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm057200", "retrievedOn": "2026-10-18", "supports": "Worked examples of threshold income, adjusted income and the tapered allowance, written for the earlier limits (£40,000 standard allowance, £110,000 and £150,000), including rounding down of a half-pound reduction. Used to test the method rather than the 2026 to 2027 figures." }
+  ],
+  "standardAllowance": { "amount": 60000, "sourceIds": ["govuk-pension-annual-allowance", "hmrc-pension-schemes-rates"] },
+  "taper": {
+    "thresholdIncomeLimit": 200000,
+    "adjustedIncomeLimit": 260000,
+    "reductionPerPound": 0.5,
+    "minimumAllowance": 10000,
+    "sourceIds": ["govuk-pension-annual-allowance", "hmrc-pension-schemes-rates", "govuk-tapered-annual-allowance", "hmrc-ptm057100"]
+  },
+  "rounding": { "reduction": "down-to-pound", "sourceIds": ["hmrc-ptm057100", "hmrc-ptm057200"] }
+}

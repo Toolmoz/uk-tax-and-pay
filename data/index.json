@@ -1,0 +1,436 @@
+{
+  "income-tax-and-ni": {
+    "holds": "Income Tax bands (Scotland separately), employee National Insurance, student loans and automatic enrolment",
+    "files": [
+      {
+        "file": "income-tax-and-ni/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      },
+      {
+        "file": "income-tax-and-ni/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      },
+      {
+        "file": "income-tax-and-ni/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-24",
+        "notFinal": [
+          "the Scottish Income Tax bands",
+          "the Welsh rates of Income Tax",
+          "the Plan 4 (Scotland) student loan threshold"
+        ]
+      }
+    ]
+  },
+  "dividend-tax": {
+    "holds": "Dividend allowance and rates",
+    "files": [
+      {
+        "file": "dividend-tax/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "dividend-tax/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "dividend-tax/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-25",
+        "notFinal": [
+          "the 20%, 40% and 45% rates of Income Tax on other income"
+        ]
+      }
+    ]
+  },
+  "capital-gains-tax": {
+    "holds": "Capital Gains Tax rates, annual exempt amount and Business Asset Disposal Relief",
+    "files": [
+      {
+        "file": "capital-gains-tax/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "capital-gains-tax/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "capital-gains-tax/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-25",
+        "notFinal": [
+          "the £500,000 lifetime limit for Business Asset Disposal Relief"
+        ]
+      }
+    ]
+  },
+  "student-loans": {
+    "holds": "Student loan thresholds and rates by plan",
+    "files": [
+      {
+        "file": "student-loans/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "student-loans/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "student-loans/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-25",
+        "notFinal": [
+          "the Plan 4 (Scotland) student loan threshold"
+        ]
+      }
+    ]
+  },
+  "child-benefit-charge": {
+    "holds": "High Income Child Benefit Charge and Child Benefit rates",
+    "files": [
+      {
+        "file": "child-benefit-charge/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "child-benefit-charge/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "child-benefit-charge/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-25",
+        "notFinal": [
+          "the weekly Child Benefit rates of £28.00 and £18.55"
+        ]
+      }
+    ]
+  },
+  "self-employed-ni": {
+    "holds": "Class 2 and Class 4 National Insurance",
+    "files": [
+      {
+        "file": "self-employed-ni/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "self-employed-ni/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "self-employed-ni/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-25",
+        "notFinal": [
+          "the £7,355 Small Profits Threshold and the £3.80 weekly Class 2 rate"
+        ]
+      }
+    ]
+  },
+  "payments-on-account": {
+    "holds": "Self Assessment payments on account, due dates and penalties",
+    "files": [
+      {
+        "file": "payments-on-account/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-12-28",
+        "notFinal": []
+      },
+      {
+        "file": "payments-on-account/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-12-28",
+        "notFinal": []
+      },
+      {
+        "file": "payments-on-account/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-28",
+        "notFinal": []
+      }
+    ]
+  },
+  "pension-annual-allowance": {
+    "holds": "Pension annual allowance and taper",
+    "files": [
+      {
+        "file": "pension-annual-allowance/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "pension-annual-allowance/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-10-18",
+        "notFinal": []
+      },
+      {
+        "file": "pension-annual-allowance/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-25",
+        "notFinal": []
+      }
+    ]
+  },
+  "vat-registration": {
+    "holds": "VAT registration and cancellation limits",
+    "files": [
+      {
+        "file": "vat-registration/2017-04-01.json",
+        "label": "1 April 2017 to 31 March 2024",
+        "validFrom": "2017-04-01",
+        "validUntil": "2024-03-31",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      },
+      {
+        "file": "vat-registration/2024-04-01.json",
+        "label": "from 1 April 2024",
+        "validFrom": "2024-04-01",
+        "validUntil": "2027-03-31",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      }
+    ]
+  },
+  "sdlt": {
+    "holds": "Stamp Duty Land Tax (England and Northern Ireland)",
+    "files": [
+      {
+        "file": "sdlt/2022-09-23.json",
+        "label": "23 September 2022 to 30 October 2024",
+        "validFrom": "2022-09-23",
+        "validUntil": "2024-10-30",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      },
+      {
+        "file": "sdlt/2024-10-31.json",
+        "label": "31 October 2024 to 31 March 2025",
+        "validFrom": "2024-10-31",
+        "validUntil": "2025-03-31",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      },
+      {
+        "file": "sdlt/2025-04-01.json",
+        "label": "from 1 April 2025",
+        "validFrom": "2025-04-01",
+        "validUntil": "2027-03-31",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      }
+    ]
+  },
+  "lbtt": {
+    "holds": "Land and Buildings Transaction Tax (Scotland)",
+    "files": [
+      {
+        "file": "lbtt/2022-12-16.json",
+        "label": "16 December 2022 to 4 December 2024",
+        "validFrom": "2022-12-16",
+        "validUntil": "2024-12-04",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      },
+      {
+        "file": "lbtt/2024-12-05.json",
+        "label": "from 5 December 2024",
+        "validFrom": "2024-12-05",
+        "validUntil": "2027-03-31",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      }
+    ]
+  },
+  "ltt": {
+    "holds": "Land Transaction Tax (Wales)",
+    "files": [
+      {
+        "file": "ltt/2022-10-10.json",
+        "label": "10 October 2022 to 10 December 2024",
+        "validFrom": "2022-10-10",
+        "validUntil": "2024-12-10",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      },
+      {
+        "file": "ltt/2024-12-11.json",
+        "label": "from 11 December 2024",
+        "validFrom": "2024-12-11",
+        "validUntil": "2027-03-31",
+        "checkedOn": "2026-10-17",
+        "notFinal": []
+      }
+    ]
+  },
+  "minimum-wage": {
+    "holds": "National Minimum Wage and National Living Wage",
+    "files": [
+      {
+        "file": "minimum-wage/2025-04-01.json",
+        "label": "from 1 April 2025",
+        "validFrom": "2025-04-01",
+        "validUntil": "2026-03-31",
+        "checkedOn": "2026-12-24",
+        "notFinal": []
+      },
+      {
+        "file": "minimum-wage/2026-04-01.json",
+        "label": "from 1 April 2026",
+        "validFrom": "2026-04-01",
+        "validUntil": "2027-03-31",
+        "checkedOn": "2026-12-24",
+        "notFinal": []
+      },
+      {
+        "file": "minimum-wage/2027-04-01.json",
+        "label": "from 1 April 2027",
+        "validFrom": "2027-04-01",
+        "validUntil": "2028-03-31",
+        "checkedOn": "2026-12-24",
+        "notFinal": []
+      }
+    ]
+  },
+  "statutory-pay": {
+    "holds": "Statutory maternity, paternity and sick pay",
+    "files": [
+      {
+        "file": "statutory-pay/2025-26.json",
+        "label": "2025/26",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-12-24",
+        "notFinal": []
+      },
+      {
+        "file": "statutory-pay/2026-27.json",
+        "label": "2026/27",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-12-24",
+        "notFinal": []
+      },
+      {
+        "file": "statutory-pay/2027-28.json",
+        "label": "2027/28",
+        "validFrom": "2027-04-06",
+        "validUntil": "2028-04-05",
+        "checkedOn": "2026-12-24",
+        "notFinal": [
+          "the £201.11 standard rate of maternity and paternity pay",
+          "the £133 weekly earnings threshold",
+          "the £127.55 weekly rate of Statutory Sick Pay"
+        ]
+      }
+    ]
+  },
+  "redundancy": {
+    "holds": "Statutory redundancy pay limits and notice",
+    "files": [
+      {
+        "file": "redundancy/2025-04-06.json",
+        "label": "from 6 April 2025",
+        "validFrom": "2025-04-06",
+        "validUntil": "2026-04-05",
+        "checkedOn": "2026-12-24",
+        "notFinal": []
+      },
+      {
+        "file": "redundancy/2026-04-06.json",
+        "label": "from 6 April 2026",
+        "validFrom": "2026-04-06",
+        "validUntil": "2027-04-05",
+        "checkedOn": "2026-12-24",
+        "notFinal": []
+      }
+    ]
+  },
+  "bank-holidays": {
+    "holds": "Bank holidays by nation, with substitute days",
+    "files": [
+      {
+        "file": "bank-holidays/2021-01-01.json",
+        "label": "GOV.UK bank holidays, 2021 to 2029",
+        "validFrom": "2021-01-01",
+        "validUntil": "2027-03-11",
+        "checkedOn": "2026-12-11",
+        "notFinal": []
+      }
+    ]
+  }
+}

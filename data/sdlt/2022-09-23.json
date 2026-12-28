@@ -1,0 +1,50 @@
+{
+  "country": "uk",
+  "family": "uk-sdlt",
+  "jurisdiction": "England and Northern Ireland",
+  "subject": "Stamp Duty Land Tax (SDLT) rates",
+  "authority": "GOV.UK and HMRC",
+  "version": "2022-09-23",
+  "label": "23 September 2022 to 30 October 2024",
+  "validFrom": "2022-09-23",
+  "validUntil": "2024-10-30",
+  "validUntilBasis": "next-version",
+  "reviewedOn": "2026-10-17",
+  "sources": [
+    { "id": "hmrc-sdlt-rates-2022-09-23", "label": "HMRC: Stamp Duty Land Tax rates, 23 September 2022 to 30 October 2024", "url": "https://www.gov.uk/government/publications/rates-and-allowances-stamp-duty-land-tax/stamp-duty-land-tax-rates-23-september-2022-to-30-october-2024", "retrievedOn": "2026-10-17", "supports": "Residential rates (zero to £250,000, 5% to £925,000, 10% to £1.5 million, 12% above), the 3% additional-dwelling rate, first-time buyer rates (zero to £425,000, 5% to £625,000, none above £625,000), the 2 percentage point non-resident surcharge, and the non-residential rates." },
+    { "id": "hmrc-sdlt-higher-rates", "label": "HMRC: Higher rates of Stamp Duty Land Tax", "url": "https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property", "retrievedOn": "2026-10-17", "supports": "The £40,000 minimum for the higher rates (current guidance; the test is unchanged)." },
+    { "id": "hmrc-sdlt-non-uk-residents", "label": "HMRC: Rates of Stamp Duty Land Tax for non-UK residents", "url": "https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents", "retrievedOn": "2026-10-17", "supports": "The £40,000 minimum for the non-resident surcharge (current guidance; the test is unchanged)." },
+    { "id": "hmrc-sdltm00050", "label": "HMRC Stamp Duty Land Tax Manual SDLTM00050: rates of tax", "url": "https://www.gov.uk/hmrc-internal-manuals/stamp-duty-land-tax-manual/sdltm00050", "retrievedOn": "2026-10-17", "supports": "SDLT is charged on the portion of the price in each band and the amount calculated is rounded down to the nearest pound." }
+  ],
+  "residential": {
+    "standard": {
+      "bands": [
+        { "upTo": 250000, "rate": 0 },
+        { "upTo": 925000, "rate": 0.05 },
+        { "upTo": 1500000, "rate": 0.1 },
+        { "upTo": null, "rate": 0.12 }
+      ],
+      "sourceIds": ["hmrc-sdlt-rates-2022-09-23"]
+    },
+    "firstTimeBuyer": {
+      "maxPrice": 625000,
+      "bands": [
+        { "upTo": 425000, "rate": 0 },
+        { "upTo": 625000, "rate": 0.05 }
+      ],
+      "sourceIds": ["hmrc-sdlt-rates-2022-09-23"]
+    },
+    "additionalDwelling": { "surcharge": 0.03, "minPrice": 40000, "sourceIds": ["hmrc-sdlt-rates-2022-09-23", "hmrc-sdlt-higher-rates"] },
+    "nonResident": { "surcharge": 0.02, "minPrice": 40000, "sourceIds": ["hmrc-sdlt-rates-2022-09-23", "hmrc-sdlt-non-uk-residents"] }
+  },
+  "nonResidential": {
+    "bands": [
+      { "upTo": 150000, "rate": 0 },
+      { "upTo": 250000, "rate": 0.02 },
+      { "upTo": null, "rate": 0.05 }
+    ],
+    "sourceIds": ["hmrc-sdlt-rates-2022-09-23"]
+  },
+  "rounding": { "rule": "down-to-pound", "sourceIds": ["hmrc-sdltm00050"] },
+  "transitional": []
+}

@@ -1,0 +1,44 @@
+{
+  "country": "uk",
+  "family": "uk-dividend-tax",
+  "jurisdiction": "United Kingdom",
+  "subject": "dividend tax rates and allowances",
+  "authority": "GOV.UK, HMRC and Welsh Government",
+  "taxYear": "2027-28",
+  "label": "2027/28",
+  "validFrom": "2027-04-06",
+  "validUntil": "2028-04-05",
+  "reviewedOn": "2026-12-25",
+  "provisional": [
+    { "path": "incomeTax.bands.rates", "status": "proposed", "what": "the 20%, 40% and 45% rates of Income Tax on other income", "note": "The Budget and the Welsh Government both plan no change, but the Finance Bill that sets them each year is not law yet and the Senedd has still to vote on the Welsh rates.", "expected": "early 2027", "sourceIds": ["hmt-budget-2026-ootlar", "govwales-draft-budget-2027-28"] }
+  ],
+  "sources": [
+    { "id": "hmt-budget-2026-annex-a", "label": "HM Treasury and HMRC: Budget 2026, Annex A, rates and allowances", "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances", "retrievedOn": "2026-12-25", "supports": "For 2027 to 2028 beside 2026 to 2027: dividend rates of 10.75%, 35.75% and 39.35%, the £500 dividend allowance, the £12,570 Personal Allowance and its £100,000 income limit, and the main Income Tax rates and bands." },
+    { "id": "hmt-budget-2026-ootlar", "label": "HM Treasury and HMRC: Budget 2026, overview of tax legislation and rates", "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar", "retrievedOn": "2026-12-25", "supports": "That Finance Bill 2026-27 will set the main rates of Income Tax for 2027 to 2028, and that property income has its own rates from 6 April 2027." },
+    { "id": "govwales-draft-budget-2027-28", "label": "Welsh Government: Draft Budget 2027 to 2028, devolved Welsh taxes", "url": "https://www.gov.wales/written-statement-draft-budget-2027-28-devolved-welsh-taxes", "retrievedOn": "2026-12-25", "supports": "The proposal to keep each Welsh rate of Income Tax at 10p in 2027 to 2028, the same overall rates as England and Northern Ireland, subject to the Senedd’s approval." },
+    { "id": "ita-2007-s8", "label": "legislation.gov.uk: Income Tax Act 2007, section 8 (dividend rates)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/8", "retrievedOn": "2026-12-25", "supports": "The dividend rates in law: 0%, 10.75%, 35.75% and 39.35% for the 2026 to 2027 tax year and later ones." },
+    { "id": "ita-2007-s13a", "label": "legislation.gov.uk: Income Tax Act 2007, section 13A (income charged at the dividend nil rate)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/13A", "retrievedOn": "2026-12-25", "supports": "The first £500 of dividend income, counted from the lowest part, is charged at the dividend nil rate instead of the ordinary, upper or additional rate." },
+    { "id": "ita-2007-s16", "label": "legislation.gov.uk: Income Tax Act 2007, section 16 (savings and dividend income treated as the highest part of total income)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/16", "retrievedOn": "2026-12-25", "supports": "Dividend income is treated as the highest part of a person’s total income, so other income fills the bands first." },
+    { "id": "ita-2007-s11ca", "label": "legislation.gov.uk: Income Tax Act 2007, section 11CA (property rates for individuals)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/11CA", "retrievedOn": "2026-12-25", "supports": "Property income is charged at separate property rates, so rent cannot be entered as other income for this year." },
+    { "id": "ita-2007-s25", "label": "legislation.gov.uk: Income Tax Act 2007, section 25 (reliefs and allowances deductible at Steps 2 and 3)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/25", "retrievedOn": "2026-12-25", "supports": "Subsection (3A), for the 2027 to 2028 tax year and later ones: allowances come off income other than property, savings and dividend income first." },
+    { "id": "ita-2007-s35", "label": "legislation.gov.uk: Income Tax Act 2007, section 35 (personal allowance)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/35", "retrievedOn": "2026-12-25", "supports": "The Personal Allowance is reduced by one half of adjusted net income over £100,000, and a reduced allowance that is not a whole number of pounds is rounded up to the next pound." }
+  ],
+  "incomeTax": {
+    "personalAllowance": { "amount": 12570, "sourceIds": ["hmt-budget-2026-annex-a"] },
+    "allowanceReduction": { "threshold": 100000, "reductionPerPound": 0.5, "sourceIds": ["hmt-budget-2026-annex-a", "ita-2007-s35"] },
+    "bands": {
+      "basicRateLimit": 37700,
+      "higherRateLimit": 125140,
+      "rates": { "basic": 0.2, "higher": 0.4, "additional": 0.45 },
+      "sourceIds": ["hmt-budget-2026-annex-a", "hmt-budget-2026-ootlar", "govwales-draft-budget-2027-28"]
+    }
+  },
+  "dividends": { "allowance": 500, "rates": { "basic": 0.1075, "higher": 0.3575, "additional": 0.3935 }, "sourceIds": ["hmt-budget-2026-annex-a", "ita-2007-s8", "ita-2007-s13a"] },
+  "rules": {
+    "dividendsAreTopSlice": true,
+    "allowanceCountsTowardsBands": true,
+    "personalAllowanceAllocation": "other-income-first",
+    "propertyIncomeHasOwnRates": true,
+    "sourceIds": ["ita-2007-s16", "ita-2007-s25", "ita-2007-s13a", "ita-2007-s11ca"]
+  }
+}

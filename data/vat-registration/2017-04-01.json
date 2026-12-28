@@ -1,0 +1,27 @@
+{
+  "country": "uk",
+  "family": "uk-vat",
+  "jurisdiction": "United Kingdom",
+  "subject": "VAT registration and cancellation limits",
+  "authority": "GOV.UK and HMRC",
+  "version": "2017-04-01",
+  "label": "1 April 2017 to 31 March 2024",
+  "validFrom": "2017-04-01",
+  "validUntil": "2024-03-31",
+  "validUntilBasis": "next-version",
+  "reviewedOn": "2026-10-17",
+  "sources": [
+    { "id": "hmrc-vat-notice-700-1-supplement", "label": "HMRC: VAT Notice 700/1 supplement (registration thresholds)", "url": "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-supplement--2", "retrievedOn": "2026-10-17", "supports": "The table of previous registration thresholds by period: £85,000 for each year from 1 April 2017 to 31 March 2024." },
+    { "id": "hmrc-vat-notice-700-11-supplement", "label": "HMRC: VAT Notice 700/11 supplement (cancellation limits)", "url": "https://www.gov.uk/government/publications/vat-notice-70011-cancelling-your-registration/vat-notice-70011-supplement", "retrievedOn": "2026-10-17", "supports": "The table of previous cancellation limits by period: £83,000 for each year from 1 April 2017 to 31 March 2024." },
+    { "id": "govuk-register-for-vat", "label": "GOV.UK: Register for VAT", "url": "https://www.gov.uk/register-for-vat", "retrievedOn": "2026-10-17", "supports": "The timing rules as published today (30-day forward look, 30 days after the end of the month, effective date); Toolmoz applies them to earlier months." },
+    { "id": "hmrc-vat-notice-700-1", "label": "HMRC: Who should register for VAT (VAT Notice 700/1)", "url": "https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-should-i-be-registered-for-vat", "retrievedOn": "2026-10-17", "supports": "The month-end test and registration date table as published today; Toolmoz applies them to earlier months." }
+  ],
+  "registration": { "threshold": 85000, "sourceIds": ["hmrc-vat-notice-700-1-supplement"] },
+  "cancellation": { "limit": 83000, "sourceIds": ["hmrc-vat-notice-700-11-supplement"] },
+  "rules": {
+    "registerWithinDaysOfMonthEnd": 30,
+    "forwardLookDays": 30,
+    "effectiveMonthsAfterBreach": 2,
+    "sourceIds": ["govuk-register-for-vat", "hmrc-vat-notice-700-1"]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "country": "uk",
+  "family": "uk-lbtt",
+  "jurisdiction": "Scotland",
+  "subject": "Land and Buildings Transaction Tax (LBTT) rates",
+  "authority": "Revenue Scotland",
+  "version": "2024-12-05",
+  "label": "from 5 December 2024",
+  "validFrom": "2024-12-05",
+  "validUntil": "2027-03-31",
+  "validUntilBasis": "review",
+  "reviewedOn": "2026-10-17",
+  "sources": [
+    { "id": "revscot-lbtt-residential", "label": "Revenue Scotland: LBTT residential property rates and bands", "url": "https://revenue.scot/taxes/land-buildings-transaction-tax/residential-property", "retrievedOn": "2026-10-17", "supports": "Residential rates from 1 April 2021 (nothing to £145,000, 2% to £250,000, 5% to £325,000, 10% to £750,000, 12% above), first-time buyer relief raising the nil rate band to £175,000, and the worked examples of £235,000 and £875,000." },
+    { "id": "revscot-lbtt-ads", "label": "Revenue Scotland: The Additional Dwelling Supplement (ADS)", "url": "https://revenue.scot/taxes/land-buildings-transaction-tax/additional-dwelling-supplement-ads", "retrievedOn": "2026-10-17", "supports": "ADS is 8% of the purchase price from 5 December 2024 (6% from 16 December 2022), applies when the consideration is £40,000 or more, and the transitional rule for contracts entered into on or before 4 December 2024 (6%)." },
+    { "id": "revscot-lbtt-non-residential", "label": "Revenue Scotland: LBTT non-residential property rates and bands", "url": "https://revenue.scot/taxes/land-buildings-transaction-tax/non-residential-property", "retrievedOn": "2026-10-17", "supports": "Non-residential rates from 25 January 2019 (nothing to £150,000, 1% to £250,000, 5% above) and the worked example of £465,000." },
+    { "id": "revscot-lbtt-updates", "label": "Revenue Scotland: LBTT updates", "url": "https://revenue.scot/taxes/land-buildings-transaction-tax/lbtt-updates", "retrievedOn": "2026-10-17", "supports": "Dated record of the ADS rate changes (6% from 16 December 2022, 8% from 5 December 2024)." },
+    { "id": "legislation-lbtt-act-s25", "label": "legislation.gov.uk: Land and Buildings Transaction Tax (Scotland) Act 2013, section 25", "url": "https://www.legislation.gov.uk/asp/2013/11/section/25", "retrievedOn": "2026-10-17", "supports": "The tax chargeable is the sum, over each band, of the consideration in the band multiplied by its rate; the Act sets no rounding." }
+  ],
+  "residential": {
+    "standard": {
+      "bands": [
+        { "upTo": 145000, "rate": 0 },
+        { "upTo": 250000, "rate": 0.02 },
+        { "upTo": 325000, "rate": 0.05 },
+        { "upTo": 750000, "rate": 0.1 },
+        { "upTo": null, "rate": 0.12 }
+      ],
+      "sourceIds": ["revscot-lbtt-residential"]
+    },
+    "firstTimeBuyer": {
+      "bands": [
+        { "upTo": 175000, "rate": 0 },
+        { "upTo": 250000, "rate": 0.02 },
+        { "upTo": 325000, "rate": 0.05 },
+        { "upTo": 750000, "rate": 0.1 },
+        { "upTo": null, "rate": 0.12 }
+      ],
+      "sourceIds": ["revscot-lbtt-residential"]
+    },
+    "additionalDwelling": { "rate": 0.08, "minPrice": 40000, "sourceIds": ["revscot-lbtt-ads", "revscot-lbtt-updates"] }
+  },
+  "nonResidential": {
+    "bands": [
+      { "upTo": 150000, "rate": 0 },
+      { "upTo": 250000, "rate": 0.01 },
+      { "upTo": null, "rate": 0.05 }
+    ],
+    "sourceIds": ["revscot-lbtt-non-residential"]
+  },
+  "rounding": { "rule": "none", "sourceIds": ["legislation-lbtt-act-s25"] },
+  "transitional": [
+    { "id": "contract-before-2024-12-05", "component": "additionalDwelling", "contractOnOrBefore": "2024-12-04", "override": { "rate": 0.06 }, "note": "Where the contract was entered into on or before 4 December 2024 the 6% ADS rate applies, even if the effective date is later.", "sourceIds": ["revscot-lbtt-ads"] }
+  ]
+}

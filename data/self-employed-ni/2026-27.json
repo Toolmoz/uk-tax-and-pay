@@ -1,0 +1,29 @@
+{
+  "country": "uk",
+  "family": "uk-self-employed-ni",
+  "jurisdiction": "United Kingdom",
+  "subject": "self-employed National Insurance (Class 2 and Class 4) thresholds and rates",
+  "authority": "GOV.UK and HMRC",
+  "taxYear": "2026-27",
+  "label": "2026/27",
+  "validFrom": "2026-04-06",
+  "validUntil": "2027-04-05",
+  "reviewedOn": "2026-10-18",
+  "sources": [
+    { "id": "govuk-self-employed-ni", "label": "GOV.UK: Self-employed National Insurance rates", "url": "https://www.gov.uk/self-employed-national-insurance-rates", "retrievedOn": "2026-10-18", "supports": "For 2026 to 2027: Class 4 at 6% on profits over £12,570 up to £50,270 and 2% above; Class 2 treated as paid when profits are £7,105 or more; the voluntary Class 2 rate of £3.65 a week when profits are below £7,105; and that you work out profits by deducting expenses from self-employed income." },
+    { "id": "hmrc-ni-rates-allowances", "label": "HMRC: Rates and allowances, National Insurance contributions", "url": "https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions", "retrievedOn": "2026-10-18", "supports": "Section 3: Class 2 Small Profits Threshold (£7,105 a year) and weekly rate (£3.65), and Class 4 Lower Profits Limit (£12,570), Upper Profits Limit (£50,270) and rates (6% between the limits, 2% above) for 2026 to 2027 and earlier years." },
+    { "id": "govuk-pay-class-2", "label": "GOV.UK: Pay voluntary Class 2 National Insurance contributions", "url": "https://www.gov.uk/pay-class-2-national-insurance", "retrievedOn": "2026-10-18", "supports": "Most people pay Class 2 as part of Self Assessment or have it treated as paid, and voluntary Class 2 contributions can be paid when profits from self-employment are below £7,105." }
+  ],
+  "class2": {
+    "smallProfitsThreshold": 7105,
+    "weeklyRate": 3.65,
+    "sourceIds": ["govuk-self-employed-ni", "hmrc-ni-rates-allowances", "govuk-pay-class-2"]
+  },
+  "class4": {
+    "lowerProfitsLimit": 12570,
+    "upperProfitsLimit": 50270,
+    "mainRate": 0.06,
+    "upperRate": 0.02,
+    "sourceIds": ["govuk-self-employed-ni", "hmrc-ni-rates-allowances"]
+  }
+}

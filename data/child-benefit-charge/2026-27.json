@@ -1,0 +1,39 @@
+{
+  "country": "uk",
+  "family": "uk-hicbc",
+  "jurisdiction": "United Kingdom",
+  "subject": "High Income Child Benefit Charge thresholds and Child Benefit rates",
+  "authority": "GOV.UK and HMRC",
+  "taxYear": "2026-27",
+  "label": "2026/27",
+  "validFrom": "2026-04-06",
+  "validUntil": "2027-04-05",
+  "reviewedOn": "2026-10-18",
+  "sources": [
+    { "id": "govuk-hicbc", "label": "GOV.UK: High Income Child Benefit Charge", "url": "https://www.gov.uk/child-benefit-tax-charge", "retrievedOn": "2026-10-18", "supports": "The £60,000 threshold for tax years from 2024 to 2025, repaying 1% of Child Benefit for every £200 of adjusted net income over £60,000, all of it above £80,000, that adjusted net income includes savings interest and dividends before Personal Allowances less reliefs such as pension contributions and Gift Aid, and that the partner with the higher income pays." },
+    { "id": "itepa-681b", "label": "legislation.gov.uk: Income Tax (Earnings and Pensions) Act 2003, section 681B (high income child benefit charge)", "url": "https://www.legislation.gov.uk/ukpga/2003/1/section/681B", "retrievedOn": "2026-10-18", "supports": "A person is liable if their adjusted net income exceeds £60,000 and they, or a partner with a lower adjusted net income, are entitled to Child Benefit for a week in the tax year." },
+    { "id": "itepa-681c", "label": "legislation.gov.uk: Income Tax (Earnings and Pensions) Act 2003, section 681C (the amount of the charge)", "url": "https://www.legislation.gov.uk/ukpga/2003/1/section/681C", "retrievedOn": "2026-10-18", "supports": "The charge is the appropriate percentage (100%, or if less, the percentage given by adjusted net income less £60,000, divided by £200) of the Child Benefit; the percentage, the Child Benefit total and the charge are each rounded down to a whole number." },
+    { "id": "hmrc-child-benefit-rates", "label": "HMRC: Child Benefit, Guardian’s Allowance and tax credits, rates and allowances", "url": "https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance", "retrievedOn": "2026-10-18", "supports": "Weekly Child Benefit rates by tax year: tax year 2026 to 2027 £27.05 for the eldest or only child and £17.90 for other children." },
+    { "id": "govuk-child-benefit-rates", "label": "GOV.UK: Child Benefit, what you’ll get", "url": "https://www.gov.uk/child-benefit/what-youll-get", "retrievedOn": "2026-10-18", "supports": "The two weekly rates now in force (£27.05 for the eldest or only child, £17.90 for each additional child), and that the charge will not be more than the Child Benefit you get." },
+    { "id": "govuk-adjusted-net-income", "label": "GOV.UK: Personal Allowances, adjusted net income", "url": "https://www.gov.uk/guidance/adjusted-net-income", "retrievedOn": "2026-10-18", "supports": "How to work out adjusted net income: take reliefs paid gross off taxable income, then £1.25 off for every £1 of Gift Aid donations and every £1 of relief-at-source pension contributions, and the worked example (£70,000 of income gives an adjusted net income of £64,000)." },
+    { "id": "hmrc-paye-manual-14015", "label": "HMRC PAYE Manual PAYE14015: coding adjustments, High Income Child Benefit Charge", "url": "https://www.gov.uk/hmrc-internal-manuals/paye-manual/paye14015", "retrievedOn": "2026-10-18", "supports": "The rate for tax years from 2024 to 2025: one per cent of the full Child Benefit award for each £200 of income between £60,000 and £80,000, the full award above £80,000, and that the partner with the higher income is liable if both are over the threshold. Its worked example for 2024 to 2025 states £453 for 40% of £1,331.20, which does not follow from its own percentage (40% is £532.48), so Toolmoz follows section 681C and does not use that figure." }
+  ],
+  "charge": {
+    "threshold": 60000,
+    "stepAmount": 200,
+    "sourceIds": ["govuk-hicbc", "itepa-681b", "itepa-681c", "hmrc-paye-manual-14015"]
+  },
+  "childBenefit": {
+    "weeklyRates": { "eldestOrOnly": 27.05, "additional": 17.9 },
+    "sourceIds": ["hmrc-child-benefit-rates", "govuk-child-benefit-rates"]
+  },
+  "adjustedNetIncome": {
+    "grossUpFactor": 1.25,
+    "sourceIds": ["govuk-adjusted-net-income", "govuk-hicbc"]
+  },
+  "rounding": {
+    "percentage": "down-to-whole-number",
+    "amounts": "down-to-pound",
+    "sourceIds": ["itepa-681c"]
+  }
+}

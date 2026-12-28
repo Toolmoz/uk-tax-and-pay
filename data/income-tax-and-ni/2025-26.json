@@ -1,0 +1,75 @@
+{
+  "country": "uk",
+  "jurisdiction": "United Kingdom",
+  "taxYear": "2025-26",
+  "label": "2025/26",
+  "validFrom": "2025-04-06",
+  "validUntil": "2026-04-05",
+  "reviewedOn": "2026-10-17",
+  "sources": [
+    { "id": "govuk-income-tax-previous-years", "label": "GOV.UK: Income Tax rates and Personal Allowances, previous tax years", "url": "https://www.gov.uk/income-tax-rates/previous-tax-years", "retrievedOn": "2026-10-17", "supports": "Standard Personal Allowance and England, Wales and Northern Ireland rates and band limits for 2025 to 2026, with a worked example." },
+    { "id": "hmrc-income-tax-rates-allowances", "label": "HMRC: Income Tax rates and allowances for current and previous tax years", "url": "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past", "retrievedOn": "2026-10-17", "supports": "Personal Allowance, income limit of £100,000, and the width of each band after allowances for England, Wales, Northern Ireland and Scotland." },
+    { "id": "govuk-scottish-income-tax-2025-26", "label": "GOV.UK: Income Tax in Scotland, 2025 to 2026 tax year", "url": "https://www.gov.uk/scottish-income-tax/2025-to-2026-tax-year", "retrievedOn": "2026-10-17", "supports": "Scottish rates for 2025 to 2026, published as income thresholds with a standard Personal Allowance (used to cross-check the HMRC band widths)." },
+    { "id": "govuk-employer-rates-2025-26", "label": "GOV.UK: Rates and thresholds for employers 2025 to 2026", "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2025-to-2026", "retrievedOn": "2026-10-17", "supports": "PAYE bands for England and Northern Ireland, Scotland and Wales; Class 1 National Insurance thresholds and category A employee rates; student loan and postgraduate loan thresholds and rates." },
+    { "id": "hmrc-ni-rates-allowances", "label": "HMRC: Rates and allowances: National Insurance contributions", "url": "https://www.gov.uk/government/publications/rates-and-allowances-national-insurance-contributions/rates-and-allowances-national-insurance-contributions", "retrievedOn": "2026-10-17", "supports": "Weekly and monthly Primary Threshold and Upper Earnings Limit, and employee rates, for 2025 to 2026 and other years." },
+    { "id": "hmrc-cwg2-2025-26", "label": "HMRC: Employer further guide to PAYE and National Insurance contributions (CWG2), 2025 to 2026", "url": "https://www.gov.uk/government/publications/cwg2-further-guide-to-paye-and-national-insurance-contributions/2025-to-2026-employer-further-guide-to-paye-and-national-insurance-contributions", "retrievedOn": "2026-10-17", "supports": "National Insurance is worked out per earnings period; under a net pay arrangement the pension contribution is deducted for PAYE but not for National Insurance; includes a monthly worked example at 2025 to 2026 rates." },
+    { "id": "hmrc-student-loan-payroll-spec", "label": "HMRC: Collection of student loans from 6 April 2026 (payroll technical specification)", "url": "https://www.gov.uk/government/publications/payroll-technical-specifications-student-loans/collection-of-student-loans-from-6-april-2026", "retrievedOn": "2026-10-17", "supports": "Annual thresholds and recovery rates by tax year (Plan 5 not applicable before 2026 to 2027), periodic thresholds rounded down to the penny, deductions rounded down to the pound, and a Postgraduate Loan used alongside one plan." },
+    { "id": "hmrc-sl3-tables-2025-26", "label": "HMRC: 2025 to 2026 Student and Postgraduate Loan deduction tables (SL3)", "url": "https://www.gov.uk/government/publications/sl3-student-loan-deduction-tables/2025-to-2026-student-and-postgraduate-loan-deduction-tables", "retrievedOn": "2026-10-17", "supports": "Weekly and monthly pay period thresholds, rounding rule and worked examples for 2025 to 2026." },
+    { "id": "govuk-workplace-pensions", "label": "GOV.UK: Workplace pensions, what you, your employer and the government pay", "url": "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay", "retrievedOn": "2026-10-17", "supports": "Automatic enrolment minimum contributions (employer 3%, you 5%, total 8%) in force from April 2019, on earnings between £6,240 and £50,270." },
+    { "id": "dwp-ae-thresholds-2026-27", "label": "DWP: Review of the Automatic Enrolment Earnings Trigger and Qualifying Earnings Band for 2026/27", "url": "https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627", "retrievedOn": "2026-10-17", "supports": "Table 1 gives the current (2025 to 2026) qualifying earnings band of £6,240 to £50,270." },
+    { "id": "govuk-pension-tax-relief", "label": "GOV.UK: Tax on your private pension contributions, tax relief", "url": "https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief", "retrievedOn": "2026-10-17", "supports": "A net pay arrangement takes workplace pension contributions out of pay before Income Tax is deducted." },
+    { "id": "hmrc-nim02365", "label": "HMRC National Insurance Manual NIM02365: superannuation contributions", "url": "https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim02365", "retrievedOn": "2026-10-17", "supports": "National Insurance contributions are assessed on gross earnings before pension contributions are deducted." },
+    { "id": "govuk-salary-sacrifice", "label": "GOV.UK: Salary sacrifice for employers", "url": "https://www.gov.uk/guidance/salary-sacrifice-and-the-effects-on-paye", "retrievedOn": "2026-10-17", "supports": "An employer pension contribution given up from salary through salary sacrifice carries no employee tax or National Insurance charge." },
+    { "id": "govuk-adjusted-net-income", "label": "GOV.UK: Personal Allowances, adjusted net income", "url": "https://www.gov.uk/guidance/adjusted-net-income", "retrievedOn": "2026-10-17", "supports": "The income-related reduction of the Personal Allowance uses adjusted net income, which excludes pension contributions paid gross." }
+  ],
+  "incomeTax": {
+    "personalAllowance": { "amount": 12570, "sourceIds": ["govuk-income-tax-previous-years", "hmrc-income-tax-rates-allowances"] },
+    "allowanceReduction": { "threshold": 100000, "reductionPerPound": 0.5, "sourceIds": ["hmrc-income-tax-rates-allowances", "govuk-adjusted-net-income"] },
+    "regions": {
+      "england-wales-ni": {
+        "name": "England, Wales and Northern Ireland",
+        "sourceIds": ["hmrc-income-tax-rates-allowances", "govuk-income-tax-previous-years", "govuk-employer-rates-2025-26"],
+        "bands": [
+          { "name": "Basic rate", "rate": 0.2, "upTo": 37700 },
+          { "name": "Higher rate", "rate": 0.4, "upTo": 125140 },
+          { "name": "Additional rate", "rate": 0.45, "upTo": null }
+        ]
+      },
+      "scotland": {
+        "name": "Scotland",
+        "sourceIds": ["hmrc-income-tax-rates-allowances", "govuk-scottish-income-tax-2025-26", "govuk-employer-rates-2025-26"],
+        "bands": [
+          { "name": "Starter rate", "rate": 0.19, "upTo": 2827 },
+          { "name": "Basic rate", "rate": 0.2, "upTo": 14921 },
+          { "name": "Intermediate rate", "rate": 0.21, "upTo": 31092 },
+          { "name": "Higher rate", "rate": 0.42, "upTo": 62430 },
+          { "name": "Advanced rate", "rate": 0.45, "upTo": 125140 },
+          { "name": "Top rate", "rate": 0.48, "upTo": null }
+        ]
+      }
+    }
+  },
+  "nationalInsurance": {
+    "category": "A",
+    "sourceIds": ["hmrc-ni-rates-allowances", "govuk-employer-rates-2025-26", "hmrc-cwg2-2025-26"],
+    "rates": { "main": 0.08, "upper": 0.02 },
+    "thresholds": {
+      "annual": { "primary": 12570, "upperEarnings": 50270 },
+      "monthly": { "primary": 1048, "upperEarnings": 4189 },
+      "weekly": { "primary": 242, "upperEarnings": 967 }
+    }
+  },
+  "studentLoan": {
+    "sourceIds": ["govuk-employer-rates-2025-26", "hmrc-student-loan-payroll-spec", "hmrc-sl3-tables-2025-26"],
+    "plans": {
+      "plan1": { "name": "Plan 1", "annualThreshold": 26065, "rate": 0.09 },
+      "plan2": { "name": "Plan 2", "annualThreshold": 28470, "rate": 0.09 },
+      "plan4": { "name": "Plan 4 (Scotland)", "annualThreshold": 32745, "rate": 0.09 }
+    },
+    "postgraduate": { "name": "Postgraduate Loan", "annualThreshold": 21000, "rate": 0.06 }
+  },
+  "pension": {
+    "sourceIds": ["govuk-workplace-pensions", "dwp-ae-thresholds-2026-27", "govuk-pension-tax-relief", "hmrc-nim02365", "govuk-salary-sacrifice", "hmrc-cwg2-2025-26"],
+    "automaticEnrolment": { "qualifyingEarningsLower": 6240, "qualifyingEarningsUpper": 50270, "minimumEmployeePercent": 5 }
+  }
+}

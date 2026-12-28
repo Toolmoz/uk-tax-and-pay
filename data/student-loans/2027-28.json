@@ -1,0 +1,29 @@
+{
+  "country": "uk",
+  "family": "uk-student-loan",
+  "jurisdiction": "United Kingdom",
+  "subject": "student loan repayment thresholds and rates",
+  "authority": "GOV.UK and HMRC",
+  "taxYear": "2027-28",
+  "label": "2027/28",
+  "validFrom": "2027-04-06",
+  "validUntil": "2028-04-05",
+  "reviewedOn": "2026-12-25",
+  "provisional": [
+    { "path": "plans.plan4", "status": "unpublished", "what": "the Plan 4 (Scotland) student loan threshold", "note": "Toolmoz found no published 2027/28 figure on 25 December 2026, so Plan 4 cannot be chosen for that year.", "expected": "early 2027", "sourceIds": ["govuk-student-loan-what-you-pay"] }
+  ],
+  "sources": [
+    { "id": "slc-thresholds-2027-28-plan1", "label": "GOV.UK: Student loans interest rates and repayment threshold announcement", "url": "https://www.gov.uk/government/news/student-loans-interest-rates-and-repayment-threshold-announcement--7", "retrievedOn": "2026-12-25", "supports": "The Plan 1 repayment threshold of £28,005 from 6 April 2027 to 5 April 2028." },
+    { "id": "slc-thresholds-2027-28-plans-2-5", "label": "GOV.UK: Student loans repayment threshold announcement", "url": "https://www.gov.uk/government/news/student-loans-repayment-threshold-announcement", "retrievedOn": "2026-12-25", "supports": "Repayment thresholds from 6 April 2027 to 5 April 2028: Plan 2 £29,385, Plan 5 £26,025 and Postgraduate (Plan 3) £21,000." },
+    { "id": "govuk-student-loan-what-you-pay", "label": "GOV.UK: Repaying your student loan, how much you repay", "url": "https://www.gov.uk/repaying-your-student-loan/what-you-pay", "retrievedOn": "2026-12-25", "supports": "The rates: 9% of income over the threshold on Plans 1, 2, 4 and 5 and 6% on a Postgraduate Loan. The page to watch for the Plan 4 threshold; it still shows 2026 to 2027." },
+    { "id": "govuk-student-loan-how-you-repay", "label": "GOV.UK: Repaying your student loan, how to repay", "url": "https://www.gov.uk/repaying-your-student-loan/how-you-repay", "retrievedOn": "2026-12-25", "supports": "More than one plan (9% over the lowest threshold of the plans you have), a Postgraduate Loan alongside a plan, and repayment through Self Assessment on income for the whole year." },
+    { "id": "hmrc-student-loan-payroll-spec-2026", "label": "HMRC: Collection of student loans from 6 April 2026 (payroll technical specification)", "url": "https://www.gov.uk/government/publications/payroll-technical-specifications-student-loans/collection-of-student-loans-from-6-april-2026", "retrievedOn": "2026-12-25", "supports": "The method: periodic threshold rounded down to the penny and deduction rounded down to the pound. The 2027 edition was not published on the review date." }
+  ],
+  "plans": {
+    "plan1": { "name": "Plan 1", "annualThreshold": 28005, "rate": 0.09, "sourceIds": ["slc-thresholds-2027-28-plan1", "govuk-student-loan-what-you-pay"] },
+    "plan2": { "name": "Plan 2", "annualThreshold": 29385, "rate": 0.09, "sourceIds": ["slc-thresholds-2027-28-plans-2-5", "govuk-student-loan-what-you-pay"] },
+    "plan5": { "name": "Plan 5", "annualThreshold": 26025, "rate": 0.09, "sourceIds": ["slc-thresholds-2027-28-plans-2-5", "govuk-student-loan-what-you-pay"] }
+  },
+  "postgraduate": { "name": "Postgraduate Loan", "annualThreshold": 21000, "rate": 0.06, "sourceIds": ["slc-thresholds-2027-28-plans-2-5", "govuk-student-loan-what-you-pay"] },
+  "payroll": { "periodsPerYear": { "weekly": 52, "monthly": 12 }, "sourceIds": ["hmrc-student-loan-payroll-spec-2026", "govuk-student-loan-how-you-repay"] }
+}

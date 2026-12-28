@@ -1,0 +1,42 @@
+{
+  "country": "uk",
+  "family": "uk-statutory-pay",
+  "jurisdiction": "United Kingdom",
+  "subject": "statutory maternity, paternity and sick pay rates",
+  "authority": "GOV.UK, HMRC and DWP",
+  "taxYear": "2027-28",
+  "label": "2027/28",
+  "validFrom": "2027-04-06",
+  "validUntil": "2028-04-05",
+  "reviewedOn": "2026-12-24",
+  "provisional": [
+    { "path": "familyPay", "status": "proposed", "what": "the £201.11 standard rate of maternity and paternity pay", "note": "DWP lists it as a proposed rate. The day it starts (Sunday 4 April 2027 for maternity pay, 6 April 2027 for paternity pay) follows the pattern of earlier years and has not been published.", "expected": "early 2027", "sourceIds": ["dwp-proposed-rates-2027-28"] },
+    { "path": "earningsThreshold", "status": "proposed", "what": "the £133 weekly earnings threshold", "note": "The Budget and DWP both list it for 2027 to 2028; regulations have still to set it.", "expected": "early 2027", "sourceIds": ["dwp-proposed-rates-2027-28", "hmt-budget-2026-annex-a"] },
+    { "path": "sickPay", "status": "proposed", "what": "the £127.55 weekly rate of Statutory Sick Pay", "note": "DWP lists it as a proposed rate.", "expected": "early 2027", "sourceIds": ["dwp-proposed-rates-2027-28"] }
+  ],
+  "sources": [
+    { "id": "dwp-proposed-rates-2027-28", "label": "DWP: Proposed benefit and pension rates 2027 to 2028", "url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028", "retrievedOn": "2026-12-24", "supports": "Proposed Statutory Maternity, Paternity and Sick Pay standard rates and the earnings threshold for 2027 to 2028, beside the 2026 to 2027 rates." },
+    { "id": "hmt-budget-2026-annex-a", "label": "HM Treasury and HMRC: Budget 2026, Annex A, rates and allowances", "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances", "retrievedOn": "2026-12-24", "supports": "Personal Allowance, Income Tax rates and bands, and weekly National Insurance thresholds and rates for 2027 to 2028 beside 2026 to 2027." },
+    { "id": "govuk-maternity", "label": "GOV.UK: Maternity pay and leave", "url": "https://www.gov.uk/maternity-pay-leave", "retrievedOn": "2026-12-24", "supports": "90% of average weekly earnings for 6 weeks, then the lower of the standard rate and 90% for 33 weeks; leave from 11 weeks before the expected week; 26 weeks of work into the qualifying week." },
+    { "id": "govuk-paternity", "label": "GOV.UK: Paternity pay and leave", "url": "https://www.gov.uk/paternity-pay-leave", "retrievedOn": "2026-12-24", "supports": "One or two weeks at the lower of the standard rate and 90% of average weekly earnings, taken after the birth and within 52 weeks of it, with 26 weeks of work into the qualifying week." },
+    { "id": "govuk-maternity-paternity-calculator", "label": "GOV.UK: Maternity, adoption and paternity calculator for employers", "url": "https://www.gov.uk/maternity-paternity-calculator", "retrievedOn": "2026-12-24", "supports": "Week-by-week amounts: a new rate applies to pay weeks that start on or after the day it begins, and each week is rounded up to the penny." },
+    { "id": "govuk-sick-pay", "label": "GOV.UK: Statutory Sick Pay", "url": "https://www.gov.uk/statutory-sick-pay", "retrievedOn": "2026-12-24", "supports": "The lower of the weekly rate and 80% of average weekly earnings, for up to 28 weeks, from the first full day off work." }
+  ],
+  "familyPay": {
+    "standardWeeklyRate": 201.11,
+    "maternityFrom": "2027-04-04",
+    "otherFrom": "2027-04-06",
+    "earningsShare": 0.9,
+    "sourceIds": ["dwp-proposed-rates-2027-28", "govuk-maternity", "govuk-paternity", "govuk-maternity-paternity-calculator"]
+  },
+  "earningsThreshold": {
+    "weekly": 133,
+    "sourceIds": ["dwp-proposed-rates-2027-28", "hmt-budget-2026-annex-a"]
+  },
+  "sickPay": {
+    "standardWeeklyRate": 127.55,
+    "earningsShare": 0.8,
+    "maximumWeeks": 28,
+    "sourceIds": ["dwp-proposed-rates-2027-28", "govuk-sick-pay"]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "country": "uk",
+  "family": "uk-statutory-pay",
+  "jurisdiction": "United Kingdom",
+  "subject": "statutory maternity, paternity and sick pay rates",
+  "authority": "GOV.UK, HMRC and DWP",
+  "taxYear": "2026-27",
+  "label": "2026/27",
+  "validFrom": "2026-04-06",
+  "validUntil": "2027-04-05",
+  "reviewedOn": "2026-12-24",
+  "sources": [
+    { "id": "govuk-employer-rates-2026", "label": "GOV.UK: Rates and thresholds for employers 2026 to 2027", "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027", "retrievedOn": "2026-12-24", "supports": "Weekly Statutory Maternity Pay, Statutory Paternity Pay and Statutory Sick Pay rates, the day each starts, and the weekly Lower Earnings Limit." },
+    { "id": "govuk-maternity", "label": "GOV.UK: Maternity pay and leave", "url": "https://www.gov.uk/maternity-pay-leave", "retrievedOn": "2026-12-24", "supports": "90% of average weekly earnings for 6 weeks, then the lower of the standard rate and 90% for 33 weeks; leave from 11 weeks before the expected week; 26 weeks of work into the qualifying week." },
+    { "id": "govuk-paternity", "label": "GOV.UK: Paternity pay and leave", "url": "https://www.gov.uk/paternity-pay-leave", "retrievedOn": "2026-12-24", "supports": "One or two weeks at the lower of the standard rate and 90% of average weekly earnings, taken after the birth and within 52 weeks of it, with 26 weeks of work into the qualifying week." },
+    { "id": "govuk-maternity-paternity-calculator", "label": "GOV.UK: Maternity, adoption and paternity calculator for employers", "url": "https://www.gov.uk/maternity-paternity-calculator", "retrievedOn": "2026-12-24", "supports": "Week-by-week amounts: a new rate applies to pay weeks that start on or after the day it begins, and each week is rounded up to the penny." },
+    { "id": "govuk-sick-pay", "label": "GOV.UK: Statutory Sick Pay", "url": "https://www.gov.uk/statutory-sick-pay", "retrievedOn": "2026-12-24", "supports": "The lower of the weekly rate and 80% of average weekly earnings, for up to 28 weeks, from the first full day off work." }
+  ],
+  "familyPay": {
+    "standardWeeklyRate": 194.32,
+    "maternityFrom": "2026-04-05",
+    "otherFrom": "2026-04-06",
+    "earningsShare": 0.9,
+    "sourceIds": ["govuk-employer-rates-2026", "govuk-maternity", "govuk-paternity", "govuk-maternity-paternity-calculator"]
+  },
+  "earningsThreshold": {
+    "weekly": 129,
+    "sourceIds": ["govuk-employer-rates-2026"]
+  },
+  "sickPay": {
+    "standardWeeklyRate": 123.25,
+    "earningsShare": 0.8,
+    "maximumWeeks": 28,
+    "sourceIds": ["govuk-employer-rates-2026", "govuk-sick-pay"]
+  }
+}

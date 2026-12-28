@@ -1,0 +1,42 @@
+{
+  "country": "uk",
+  "family": "uk-dividend-tax",
+  "jurisdiction": "United Kingdom",
+  "subject": "dividend tax rates and allowances",
+  "authority": "GOV.UK and HMRC",
+  "taxYear": "2025-26",
+  "label": "2025/26",
+  "validFrom": "2025-04-06",
+  "validUntil": "2026-04-05",
+  "reviewedOn": "2026-10-18",
+  "sources": [
+    { "id": "govuk-income-tax-previous-tax-years", "label": "GOV.UK: Income Tax rates and Personal Allowances, previous tax years", "url": "https://www.gov.uk/income-tax-rates/previous-tax-years", "retrievedOn": "2026-10-18", "supports": "The standard Personal Allowance of £12,570 for 6 April 2025 to 5 April 2026, the 20%, 40% and 45% rates on taxable income above the Personal Allowance, and the £50,270 and £125,140 higher and additional rate starting points." },
+    { "id": "hmrc-income-tax-rates-allowances", "label": "HMRC: Income Tax rates and allowances for current and previous tax years", "url": "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past", "retrievedOn": "2026-10-18", "supports": "Personal Allowance and the £100,000 income limit for 2025 to 2026, the dividend allowance of £500, dividend rates of 8.75%, 33.75% and 39.35% for 2025 to 2026, and the width of each band after allowances (basic rate up to £37,700, higher rate up to £125,140)." },
+    { "id": "ita-2007-s16", "label": "legislation.gov.uk: Income Tax Act 2007, section 16 (savings and dividend income treated as the highest part of total income)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/16", "retrievedOn": "2026-10-18", "supports": "Dividend income is treated as the highest part of a person’s total income, so other income fills the bands first." },
+    { "id": "ita-2007-s13a", "label": "legislation.gov.uk: Income Tax Act 2007, section 13A (income charged at the dividend nil rate)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/13A", "retrievedOn": "2026-10-18", "supports": "The first £500 of dividend income, counted from the lowest part, is charged at the dividend nil rate instead of the ordinary, upper or additional rate (£500 from 6 April 2024)." },
+    { "id": "ita-2007-s25", "label": "legislation.gov.uk: Income Tax Act 2007, section 25 (reliefs and allowances deductible at Steps 2 and 3)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/25", "retrievedOn": "2026-10-18", "supports": "Allowances are deducted in the way that gives the greatest reduction in liability to Income Tax. The rule that they come off dividend income last applies only from the 2027 to 2028 tax year." },
+    { "id": "ita-2007-s35", "label": "legislation.gov.uk: Income Tax Act 2007, section 35 (personal allowance)", "url": "https://www.legislation.gov.uk/ukpga/2007/3/section/35", "retrievedOn": "2026-10-18", "supports": "The Personal Allowance is reduced by one half of adjusted net income over £100,000, and a reduced allowance that is not a whole number of pounds is rounded up to the next pound." },
+    { "id": "hmrc-dividend-allowance-factsheet", "label": "HMRC: Dividend Allowance factsheet (worked examples)", "url": "https://www.gov.uk/government/publications/dividend-allowance-factsheet/dividend-allowance-factsheet", "retrievedOn": "2026-10-18", "supports": "That dividends within the allowance still count towards the basic and higher rate bands, that dividends are the top slice of income, that the Personal Allowance is allocated in the most beneficial way, and worked examples (Examples 3 to 6 are used here; written for the 2016 to 2017 rates, so used to test the method rather than the 2025 to 2026 figures)." }
+  ],
+  "incomeTax": {
+    "personalAllowance": { "amount": 12570, "sourceIds": ["govuk-income-tax-previous-tax-years", "hmrc-income-tax-rates-allowances"] },
+    "allowanceReduction": { "threshold": 100000, "reductionPerPound": 0.5, "sourceIds": ["hmrc-income-tax-rates-allowances", "ita-2007-s35"] },
+    "bands": {
+      "basicRateLimit": 37700,
+      "higherRateLimit": 125140,
+      "rates": { "basic": 0.2, "higher": 0.4, "additional": 0.45 },
+      "sourceIds": ["govuk-income-tax-previous-tax-years", "hmrc-income-tax-rates-allowances"]
+    }
+  },
+  "dividends": {
+    "allowance": 500,
+    "rates": { "basic": 0.0875, "higher": 0.3375, "additional": 0.3935 },
+    "sourceIds": ["hmrc-income-tax-rates-allowances", "ita-2007-s13a"]
+  },
+  "rules": {
+    "dividendsAreTopSlice": true,
+    "allowanceCountsTowardsBands": true,
+    "personalAllowanceAllocation": "greatest-reduction",
+    "sourceIds": ["ita-2007-s16", "ita-2007-s25", "hmrc-dividend-allowance-factsheet"]
+  }
+}

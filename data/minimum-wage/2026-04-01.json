@@ -1,0 +1,25 @@
+{
+  "country": "uk",
+  "family": "uk-minimum-wage",
+  "jurisdiction": "United Kingdom",
+  "subject": "National Minimum Wage and National Living Wage rates",
+  "authority": "GOV.UK and Low Pay Commission",
+  "version": "2026-04-01",
+  "label": "from 1 April 2026",
+  "validFrom": "2026-04-01",
+  "validUntil": "2027-03-31",
+  "validUntilBasis": "next-version",
+  "reviewedOn": "2026-12-24",
+  "sources": [
+    { "id": "govuk-nmw-rates", "label": "GOV.UK: National Minimum Wage and National Living Wage rates", "url": "https://www.gov.uk/national-minimum-wage-rates", "retrievedOn": "2026-12-24", "supports": "Hourly rates by age and for apprentices for April 2025, April 2026 and April 2027, who counts as an apprentice, and that rates change on 1 April every year." },
+    { "id": "govuk-nmw-guide", "label": "GOV.UK: The National Minimum Wage and Living Wage", "url": "https://www.gov.uk/national-minimum-wage", "retrievedOn": "2026-12-24", "supports": "Who gets the minimum wage (at least school leaving age), and that pay is averaged over a pay reference period of up to 31 days." },
+    { "id": "lpc-rates-2027", "label": "Low Pay Commission: Minimum wage rates for 2027", "url": "https://www.gov.uk/government/publications/minimum-wage-rates-for-2027", "retrievedOn": "2026-12-24", "supports": "The rates from 1 April 2027 and the increase on the April 2026 rates for each age band and for apprentices." }
+  ],
+  "hourly": {
+    "adult": 12.71,
+    "age18to20": 10.85,
+    "under18": 8,
+    "apprentice": 8,
+    "sourceIds": ["govuk-nmw-rates", "govuk-nmw-guide", "lpc-rates-2027"]
+  }
+}

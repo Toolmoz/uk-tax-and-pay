@@ -1,0 +1,19 @@
+{
+  "name": "uk-tax-and-pay",
+  "version": "1.0.0",
+  "description": "UK tax, pay and bank holiday figures as dated JSON linked to official sources, with functions that use them.",
+  "homepage": "https://github.com/Toolmoz/uk-tax-and-pay#readme",
+  "bugs": "https://github.com/Toolmoz/uk-tax-and-pay/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/Toolmoz/uk-tax-and-pay.git" },
+  "license": "MIT",
+  "author": "Toolmoz (https://toolmoz.com)",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./uk.d.ts", "default": "./uk.mjs" },
+    "./data/*": "./data/*"
+  },
+  "types": "./uk.d.ts",
+  "bin": { "uk-tax-and-pay": "cli.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test.mjs", "check": "node cli.mjs check" }
+}

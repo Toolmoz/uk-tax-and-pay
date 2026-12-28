@@ -1,0 +1,26 @@
+{
+  "country": "uk",
+  "family": "uk-hicbc",
+  "jurisdiction": "United Kingdom",
+  "subject": "High Income Child Benefit Charge thresholds and Child Benefit rates",
+  "authority": "GOV.UK and HMRC",
+  "taxYear": "2027-28",
+  "label": "2027/28",
+  "validFrom": "2027-04-06",
+  "validUntil": "2028-04-05",
+  "reviewedOn": "2026-12-25",
+  "provisional": [
+    { "path": "childBenefit.weeklyRates", "status": "proposed", "what": "the weekly Child Benefit rates of £28.00 and £18.55", "note": "HMRC lists them as provisional.", "expected": "early 2027", "sourceIds": ["hmrc-child-benefit-rates"] }
+  ],
+  "sources": [
+    { "id": "hmrc-child-benefit-rates", "label": "HMRC: Child Benefit, Guardian’s Allowance and tax credits, rates and allowances", "url": "https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance", "retrievedOn": "2026-12-25", "supports": "Weekly Child Benefit rates by tax year: 2027 to 2028, marked provisional, £28.00 for the eldest or only child and £18.55 for other children." },
+    { "id": "hmt-budget-2026-annex-a", "label": "HM Treasury and HMRC: Budget 2026, Annex A, rates and allowances", "url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances", "retrievedOn": "2026-12-25", "supports": "The same weekly Child Benefit rates for 2027 to 2028 (£28.00 and £18.55) beside those for 2026 to 2027." },
+    { "id": "itepa-681b", "label": "legislation.gov.uk: Income Tax (Earnings and Pensions) Act 2003, section 681B (high income child benefit charge)", "url": "https://www.legislation.gov.uk/ukpga/2003/1/section/681B", "retrievedOn": "2026-12-25", "supports": "A person is liable if their adjusted net income exceeds £60,000, for the 2024 to 2025 tax year and later ones, and they, or a partner with a lower adjusted net income, are entitled to Child Benefit for a week in the tax year." },
+    { "id": "itepa-681c", "label": "legislation.gov.uk: Income Tax (Earnings and Pensions) Act 2003, section 681C (the amount of the charge)", "url": "https://www.legislation.gov.uk/ukpga/2003/1/section/681C", "retrievedOn": "2026-12-25", "supports": "The charge is the appropriate percentage (100%, or if less, the percentage given by adjusted net income less £60,000, divided by £200) of the Child Benefit; the percentage, the Child Benefit total and the charge are each rounded down to a whole number." },
+    { "id": "govuk-adjusted-net-income", "label": "GOV.UK: Personal Allowances, adjusted net income", "url": "https://www.gov.uk/guidance/adjusted-net-income", "retrievedOn": "2026-12-25", "supports": "How to work out adjusted net income: £1.25 off for every £1 of Gift Aid donations and every £1 of relief-at-source pension contributions, after reliefs paid gross." }
+  ],
+  "charge": { "threshold": 60000, "stepAmount": 200, "sourceIds": ["itepa-681b", "itepa-681c"] },
+  "childBenefit": { "weeklyRates": { "eldestOrOnly": 28, "additional": 18.55 }, "sourceIds": ["hmrc-child-benefit-rates", "hmt-budget-2026-annex-a"] },
+  "adjustedNetIncome": { "grossUpFactor": 1.25, "sourceIds": ["govuk-adjusted-net-income"] },
+  "rounding": { "percentage": "down-to-whole-number", "amounts": "down-to-pound", "sourceIds": ["itepa-681c"] }
+}

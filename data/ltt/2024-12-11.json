@@ -1,0 +1,71 @@
+{
+  "country": "uk",
+  "family": "uk-ltt",
+  "jurisdiction": "Wales",
+  "subject": "Land Transaction Tax (LTT) rates",
+  "authority": "Welsh Revenue Authority (GOV.WALES)",
+  "version": "2024-12-11",
+  "label": "from 11 December 2024",
+  "validFrom": "2024-12-11",
+  "validUntil": "2027-03-31",
+  "validUntilBasis": "review",
+  "reviewedOn": "2026-10-17",
+  "sources": [
+    { "id": "wra-ltt-rates-and-bands", "label": "Welsh Revenue Authority: Land Transaction Tax rates and bands", "url": "https://www.gov.wales/land-transaction-tax-rates-and-bands", "retrievedOn": "2026-10-17", "supports": "Main residential rates from 10 October 2022 (nothing to £225,000, 6% to £400,000, 7.5% to £750,000, 10% to £1.5 million, 12% above), higher residential rates from 11 December 2024 and the previous higher rates, non-residential rates from 22 December 2020, and the worked examples (£280,000 main, £260,000 higher). The page was last updated on 10 December 2024." },
+    { "id": "wra-ltt-higher-rates", "label": "Welsh Revenue Authority: Higher rates of Land Transaction Tax, overview", "url": "https://www.gov.wales/higher-rates-land-transaction-tax-overview", "retrievedOn": "2026-10-17", "supports": "The higher rates apply when you buy a residential property worth £40,000 or more and already own one or more other properties. The page was last updated on 27 August 2025." },
+    { "id": "wra-ltt-calculation", "label": "Welsh Revenue Authority: Calculation of Land Transaction Tax payable, technical guidance", "url": "https://www.gov.wales/calculation-land-transaction-tax-payable-technical-guidance", "retrievedOn": "2026-10-17", "supports": "Tax chargeable is the sum of the consideration in each band multiplied by that band’s rate, with no rounding step, and the worked examples of £120,000 and £350,000." }
+  ],
+  "residential": {
+    "main": {
+      "bands": [
+        { "upTo": 225000, "rate": 0 },
+        { "upTo": 400000, "rate": 0.06 },
+        { "upTo": 750000, "rate": 0.075 },
+        { "upTo": 1500000, "rate": 0.1 },
+        { "upTo": null, "rate": 0.12 }
+      ],
+      "sourceIds": ["wra-ltt-rates-and-bands"]
+    },
+    "higher": {
+      "minPrice": 40000,
+      "bands": [
+        { "upTo": 180000, "rate": 0.05 },
+        { "upTo": 250000, "rate": 0.085 },
+        { "upTo": 400000, "rate": 0.1 },
+        { "upTo": 750000, "rate": 0.125 },
+        { "upTo": 1500000, "rate": 0.15 },
+        { "upTo": null, "rate": 0.17 }
+      ],
+      "sourceIds": ["wra-ltt-rates-and-bands", "wra-ltt-higher-rates"]
+    }
+  },
+  "nonResidential": {
+    "bands": [
+      { "upTo": 225000, "rate": 0 },
+      { "upTo": 250000, "rate": 0.01 },
+      { "upTo": 1000000, "rate": 0.05 },
+      { "upTo": null, "rate": 0.06 }
+    ],
+    "sourceIds": ["wra-ltt-rates-and-bands"]
+  },
+  "rounding": { "rule": "none", "sourceIds": ["wra-ltt-calculation"] },
+  "transitional": [
+    {
+      "id": "contract-before-2024-12-11",
+      "component": "higher",
+      "contractOnOrBefore": "2024-12-10",
+      "override": {
+        "bands": [
+          { "upTo": 180000, "rate": 0.04 },
+          { "upTo": 250000, "rate": 0.075 },
+          { "upTo": 400000, "rate": 0.09 },
+          { "upTo": 750000, "rate": 0.115 },
+          { "upTo": 1500000, "rate": 0.14 },
+          { "upTo": null, "rate": 0.16 }
+        ]
+      },
+      "note": "The higher rates from 11 December 2024 do not apply where contracts were exchanged before that date; the previous higher rates apply.",
+      "sourceIds": ["wra-ltt-rates-and-bands"]
+    }
+  ]
+}
