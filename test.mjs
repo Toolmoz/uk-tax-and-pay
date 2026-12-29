@@ -198,7 +198,7 @@ test('each data file is listed, cites official pages only and follows on from th
 
 test('the command line tool runs every example it prints', () => {
   const run = (...args) => spawnSync(process.execPath, ['cli.mjs', ...args], { cwd: new URL('.', import.meta.url), encoding: 'utf8' })
-  const examples = run('--help').stdout.match(/cli\.mjs (?!check).+/g).map(line => line.split(' ').slice(1))
+  const examples = run('--help').stdout.match(/npx uk-tax-and-pay (?!check).+/g).map(line => line.split(' ').slice(2))
   assert.equal(examples.length, 13)
   for (const example of examples) {
     const dated = example.some(word => ['--date', '--from', '--due-date', '--year'].includes(word)) || example[0] === 'bank-holidays'

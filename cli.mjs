@@ -47,7 +47,7 @@ function check() {
 const [command, ...args] = process.argv.slice(2)
 if (command === 'check') process.exitCode = check()
 else if (!COMMANDS[command]) {
-  console.log('Usage:\n  node cli.mjs check\n' + Object.entries(COMMANDS).map(([name, [, example]]) => `  node cli.mjs ${name} ${example}`).join('\n'))
+  console.log('Usage (in a downloaded copy, start with node cli.mjs):\n  npx uk-tax-and-pay check\n' + Object.entries(COMMANDS).map(([name, [, example]]) => `  npx uk-tax-and-pay ${name} ${example}`).join('\n'))
   process.exitCode = command && command !== '--help' ? 1 : 0
 } else {
   try {

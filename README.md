@@ -1,4 +1,4 @@
-[![Toolmoz: UK Tax and Pay](docs/banner.svg)](https://toolmoz.com/money/)
+[![Toolmoz: UK Tax and Pay](https://raw.githubusercontent.com/Toolmoz/uk-tax-and-pay/main/docs/banner.svg)](https://toolmoz.com/money/)
 
 # UK Tax and Pay
 
@@ -10,13 +10,11 @@ UK tax, pay and bank holiday figures as plain JSON. Every file says which dates 
 
 ## Quick start
 
-With Node 22 or newer, install a fixed version from GitHub:
+With Node 22 or newer:
 
 ```sh
-npm install github:Toolmoz/uk-tax-and-pay#v1.0.1
+npm install uk-tax-and-pay
 ```
-
-It is not on npm, so installing it by name alone will not work.
 
 ```js
 import { stampDuty, takeHomePay } from 'uk-tax-and-pay'
@@ -29,11 +27,11 @@ duty.figures.sources    // [{ label: 'GOV.UK: Stamp Duty Land Tax', url: 'https:
 takeHomePay({ salary: 35000, nation: 'scotland', studentLoans: ['plan4'], date: '2026-27' }).takeHome  // 28597.05
 ```
 
-Or download the ZIP and use it from a terminal. `node cli.mjs` lists an example of every command.
+Or use it from a terminal without installing it. `npx uk-tax-and-pay` lists an example of every command. In a downloaded ZIP, type `node cli.mjs` instead.
 
 ```sh
-node cli.mjs stamp-duty --price 300000 --nation wales --buyer additional
-node cli.mjs working-days --from 2026-01-01 --to 2026-12-31 --nation scotland
+npx uk-tax-and-pay stamp-duty --price 300000 --nation wales --buyer additional
+npx uk-tax-and-pay working-days --from 2026-01-01 --to 2026-12-31 --nation scotland
 ```
 
 ## Functions
@@ -76,7 +74,7 @@ def sdlt(price):
 print(sdlt(295_000))  # 4750
 ```
 
-A web page can fetch the same file from `https://cdn.jsdelivr.net/gh/Toolmoz/uk-tax-and-pay@v1.0.1/data/sdlt/2025-04-01.json`.
+A web page can fetch the same file from `https://cdn.jsdelivr.net/npm/uk-tax-and-pay@1.0.2/data/sdlt/2025-04-01.json`.
 
 Payments on account, the pension annual allowance, VAT registration limits, sick pay and paternity pay have data files but no function.
 
@@ -89,7 +87,7 @@ Old rates are an easy way to get a wrong answer without noticing, so nothing her
 - Stamp duty, VAT and bank holidays have no end date in law. Their `validUntil` is the day they are due to be checked again. The bank holiday lists run to 2029, but after that day the working day functions answer only for dates up to it.
 - `figuresFor` and the JSON files do not refuse anything that is proposed. Read the file's `provisional` list, which names each figure that was not final.
 
-Run `node cli.mjs check` in your own CI. It exits with 1 when any topic no longer covers today, and you can then move to a newer version.
+Run `npx uk-tax-and-pay check` in your own CI. It exits with 1 when any topic no longer covers today, and you can then move to a newer version.
 
 ## What it leaves out
 
@@ -97,7 +95,7 @@ These are estimates, not tax, legal or financial advice. Take-home pay assumes a
 
 ## Tests and contributions
 
-Run `node --test test.mjs`. The tests use worked examples published by GOV.UK, HMRC, Revenue Scotland and the Welsh Revenue Authority. Before each release the answers are also compared with the calculators on [Toolmoz](https://toolmoz.com/accuracy/), using thousands of random inputs.
+In a clone of the repository, run `node --test test.mjs`. The tests use worked examples published by GOV.UK, HMRC, Revenue Scotland and the Welsh Revenue Authority. Before each release the answers are also compared with the calculators on [Toolmoz](https://toolmoz.com/accuracy/), using thousands of random inputs.
 
 If a figure looks wrong, open an issue with the inputs, the answer you expected and a link to the official page. Please leave out personal details.
 
